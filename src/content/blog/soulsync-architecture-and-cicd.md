@@ -4,7 +4,7 @@ description: "SoulSync is now fully open source. A quick tour of how a privacy-f
 pubDate: "2026-07-16"
 tags: ['projects', 'engineering', 'open-source', 'react-native', 'ci-cd']
 heroImage: "/images/projects/soulsync-feature.png"
-draft: false
+draft: true
 hideFromLatest: true
 ---
 

@@ -8,7 +8,6 @@ hasWriteup: false
 externalUrl: "https://play.google.com/store/apps/details?id=com.raeduslabs.soulsyncapp"
 liveUrl: "https://play.google.com/store/apps/details?id=com.raeduslabs.soulsyncapp"
 githubUrl: "https://github.com/Antimatter543/mood-tracker"
-blogUrl: "/blog/soulsync-architecture-and-cicd"
 featured: true
 status: "completed"
 startDate: "2025-03-24"
@@ -16,8 +15,6 @@ category: "Mobile App"
 ---
 
 **SoulSync** is a privacy-first mood tracker built with React Native and Expo — now **fully open source (GPL-3.0)** and rebuilt from the ground up. Log your mood, attach activities, notes and photos, and let the app surface honest, plain-language patterns from *your own* data. Everything stays on your device: no accounts, no cloud, no tracking.
-
-📖 Read the deep-dive on how it's built: [Inside SoulSync — Architecture & the Free CI Release Pipeline](/blog/soulsync-architecture-and-cicd)
 
 ## Features
 - 📊 **10-point mood scale** – High/low precision modes, backdate entries, daily reminders
