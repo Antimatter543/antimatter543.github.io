@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this repository.
 
 ## What this is
 
-Anti's blog, "Anti's Site", at https://antimatter543.github.io. It is blog-only.
+Anti's blog, titled "@antiraedus" (was "Anti's Site" until 2026-12-01), at https://antimatter543.github.io. It is blog-only.
 The professional portfolio (projects, apps, about-me, contact) lives at
 **https://fowdar.dev**, built from a separate repo. Don't add portfolio content here.
 
@@ -27,7 +27,7 @@ port of that Sass, with the variables resolved. Its header comment lists the key
 
 - System font stack, 16px/1.5 (was 18px; Anti found it one size too big, 2026-11-30). Content wrapper 760px.
 - Dark header bar (`#212228`) with the avatar `public/assets/site/site-pic.PNG`, a
-  green (`#8ed4a6`) "Anti's Site" title and page links. Under 600px it becomes a
+  green (`#8ed4a6`) "@antiraedus" title and page links. Under 600px it becomes a
   checkbox hamburger menu.
 - Beige page body `rgb(247,242,236)`, blue links `#2a7ae2`, grey meta text `#828282`.
 - A centered page heading with the circle divider (`PageHeading.astro`).
