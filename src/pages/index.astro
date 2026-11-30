@@ -43,12 +43,6 @@ const structuredData = {
 
     <p>
       Welcome to my website! I talk about projects I've done, thoughts I've had and data I've collected.
-      <span id="countdown"></span>
-    </p>
-
-    <p class="portfolio-line">
-      Interested in my professional work? Check out my portfolio &rarr;
-      <a href={PORTFOLIO_URL} rel="me author">fowdar.dev</a>
     </p>
 
     <figure class="xkcd">
@@ -57,6 +51,11 @@ const structuredData = {
       </a>
       <figcaption><a href="https://xkcd.com/137/" target="_blank" rel="noopener noreferrer">xkcd #137, "Dreams"</a> by Randall Munroe</figcaption>
     </figure>
+
+    <p class="portfolio-line">
+      Interested in my professional work? Check out my portfolio &rarr;
+      <a href={PORTFOLIO_URL} rel="me author">fowdar.dev</a>
+    </p>
 
     <ul class="post-list">
       {posts.map((post) => {
@@ -78,21 +77,6 @@ const structuredData = {
     </ul>
   </div>
 </Layout>
-
-<script is:inline>
-  // The old home page's days-until-2036-11-25 counter, as it was.
-  (function () {
-    var target = new Date('2036-11-25T00:00:00').getTime();
-    function tick() {
-      var el = document.getElementById('countdown');
-      if (!el) return;
-      var distance = target - Date.now();
-      el.textContent = distance < 0 ? 'EXPIRED' : String(Math.floor(distance / 86400000));
-    }
-    tick();
-    setInterval(tick, 1000);
-  })();
-</script>
 
 <style>
   .xkcd { margin: 1.5rem auto 2rem; text-align: center; }
