@@ -1,38 +1,88 @@
 ---
+// Home: the old Jekyll home layout. Title + divider, a short intro, the
+// pointer to the portfolio, then every post (date, read time, title, excerpt).
 import Layout from '../layouts/Layout.astro';
-import HeroSection from '../components/HeroSection.astro';
-import AboutSection from '../components/AboutSection.astro';
-import ProjectsSection from '../components/ProjectsSection.astro';
-import WritingSection from '../components/WritingSection.astro';
-import ContactSection from '../components/ContactSection.astro';
+import PageHeading from '../components/PageHeading.astro';
 import StructuredData from '../components/StructuredData.astro';
+import {
+  getPublishedPosts, postUrl, formatDate, readTime, isGold,
+  SITE_TITLE, SITE_DESCRIPTION, AUTHOR, PORTFOLIO_URL,
+} from '../lib/site';
+
+const posts = (await getPublishedPosts()).filter((p) => !p.data.hideFromLatest);
 
 const siteUrl = Astro.site?.toString() ?? 'https://antimatter543.github.io/';
-const profileImage = new URL('/profile-top.jpg', siteUrl).toString();
-
 const structuredData = {
-	'@context': 'https://schema.org',
-	'@graph': [
-		{
-			'@type': 'Person',
-			name: 'Antiraedus',
-			url: siteUrl,
-			image: profileImage,
-		},
-		{
-			'@type': 'WebSite',
-			name: 'Antiraedus',
-			url: siteUrl,
-		},
-	],
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Blog',
+      name: SITE_TITLE,
+      url: siteUrl,
+      description: SITE_DESCRIPTION,
+      author: { '@id': `${PORTFOLIO_URL}/#person` },
+    },
+    {
+      '@type': 'Person',
+      '@id': `${PORTFOLIO_URL}/#person`,
+      name: AUTHOR.name,
+      alternateName: AUTHOR.handle,
+      url: AUTHOR.url,
+      sameAs: AUTHOR.sameAs,
+    },
+  ],
 };
 ---
 
-<Layout title="Antiraedus | Portfolio" description="Personal portfolio website showcasing projects and blog content">
-	<StructuredData data={structuredData} />
-	<HeroSection />
-	<AboutSection />
-	<ProjectsSection />
-	<WritingSection />
-	<ContactSection />
+<Layout>
+  <StructuredData data={structuredData} />
+  <PageHeading title="Home" />
+
+  <div class="home">
+    <h2>Hey! 👋</h2>
+
+    <p>
+      Welcome to my website! I talk about projects I've done, thoughts I've had and data I've collected.
+      <span id="countdown"></span>
+    </p>
+
+    <p class="portfolio-line">
+      Interested in my professional work? Check out my portfolio &rarr;
+      <a href={PORTFOLIO_URL} rel="me author">fowdar.dev</a>
+    </p>
+
+    <ul class="post-list">
+      {posts.map((post) => {
+        const rt = readTime(post.body);
+        return (
+          <li>
+            <span class="post-meta">
+              {formatDate(post.data.pubDate)}{rt && ` — ${rt}`}
+            </span>
+            <h3>
+              <a class:list={['post-link', { 'purple-gradient': isGold(post) }]} href={postUrl(post)}>
+                {post.data.title}
+              </a>
+            </h3>
+            <p set:html={post.data.description} />
+          </li>
+        );
+      })}
+    </ul>
+  </div>
 </Layout>
+
+<script is:inline>
+  // The old home page's days-until-2036-11-25 counter, as it was.
+  (function () {
+    var target = new Date('2036-11-25T00:00:00').getTime();
+    function tick() {
+      var el = document.getElementById('countdown');
+      if (!el) return;
+      var distance = target - Date.now();
+      el.textContent = distance < 0 ? 'EXPIRED' : String(Math.floor(distance / 86400000));
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>

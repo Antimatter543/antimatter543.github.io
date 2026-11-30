@@ -1,9 +1,10 @@
 ---
-// Comments component using Giscus
+// Giscus comments (GitHub Discussions on the site repo), mapped by pathname so
+// existing threads stay attached to /blog/<slug>. The site is light-only, like
+// the old classic minima skin, so giscus uses its light theme.
 ---
 
-<section class="comments-section">
-  <h2 class="comments-heading">Comments</h2>
+<div class="comments">
   <script
     is:inline
     src="https://giscus.app/client.js"
@@ -16,71 +17,10 @@
     data-reactions-enabled="1"
     data-emit-metadata="0"
     data-input-position="top"
-    data-theme="preferred_color_scheme"
+    data-theme="light"
     data-lang="en"
     crossorigin="anonymous"
     async
   ></script>
-</section>
-
-<script is:inline>
-  function updateGiscusTheme() {
-    // Check if light theme is active (data-theme="light" attribute exists)
-    const isLightMode = document.documentElement.getAttribute('data-theme') === 'light';
-    const theme = isLightMode ? 'light' : 'dark';
-    
-    const iframe = document.querySelector('iframe.giscus-frame');
-    if (!iframe) return;
-    
-    iframe.contentWindow.postMessage(
-      { giscus: { setConfig: { theme } } }, 
-      'https://giscus.app'
-    );
-  }
-
-  // Set up observer to watch for theme changes
-  const observer = new MutationObserver((mutations) => {
-    mutations.forEach((mutation) => {
-      if (mutation.type === 'attributes' && mutation.attributeName === 'data-theme') {
-        updateGiscusTheme();
-      }
-    });
-  });
-
-  // Start observing the document element for attribute changes
-  observer.observe(document.documentElement, { 
-    attributes: true, 
-    attributeFilter: ['data-theme'] 
-  });
-
-  // Update theme when the page loads
-  window.addEventListener('load', () => {
-    updateGiscusTheme();
-  });
-
-  // Also update theme when Giscus iframe loads (fallback)
-  document.addEventListener('DOMContentLoaded', () => {
-    // Wait a bit for Giscus to load, then update theme
-    setTimeout(() => {
-      updateGiscusTheme();
-    }, 1000);
-  });
-</script>
-
-<style>
-  .comments-section {
-    margin-top: clamp(3rem, 6vw, 4rem);
-    padding-top: 2rem;
-    border-top: 1px solid var(--color-rule);
-  }
-
-  .comments-heading {
-    margin: 0 0 1.5rem;
-    font-family: var(--font-display);
-    font-weight: 700;
-    font-size: 1.75rem;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--color-heading);
-  }
-</style>
+  <noscript>Please enable JavaScript to view comments.</noscript>
+</div>

@@ -1,86 +1,102 @@
 # CLAUDE.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for Claude Code when working in this repository.
 
-## Project Overview
+## What this is
 
-This is a personal portfolio website built with Astro. The site features a blog, projects showcase, and personal information sections. It uses Astro's content collections for managing blog posts and project data.
+Anti's blog, "Anti's Site", at https://antimatter543.github.io. It is blog-only.
+The professional portfolio (projects, apps, about-me, contact) lives at
+**https://fowdar.dev**, built from a separate repo. Don't add portfolio content here.
 
-## Development Commands
+Astro 5, static output, deployed to GitHub Pages by `.github/workflows/astro.yml`
+on every push to `main`.
 
 | Command | Purpose |
 |---------|---------|
-| `npm run dev` | Start local development server at `localhost:4321` |
-| `npm run build` | Build production site to `./dist/` |
-| `npm run preview` | Preview production build locally |
-| `npm run astro` | Run Astro CLI commands |
+| `npm run dev` | Dev server at `localhost:4321` |
+| `npm run build` | Build to `./dist/` |
+| `npm run preview` | Serve the build |
 
-## Architecture
+## Design: the old Jekyll minima look, on purpose
 
-### Content Collections
-The site uses Astro's content collections system for structured content:
+The site deliberately recreates Anti's old Jekyll site (minima theme, classic skin,
+plus his custom Sass). Anti loved how simple it was. **Don't restyle it or invent a
+new aesthetic.** The original is at `~/Projects/antimatter543.github.io-old`
+(`_sass/minima/`, `_layouts/`, `_includes/`). `src/styles/minima.css` is a hand
+port of that Sass, with the variables resolved. Its header comment lists the key values:
 
-- **Projects Collection** (`src/content/projects/`): Markdown files with frontmatter defining project metadata (title, description, technologies, dates, status, etc.). Projects can either have detailed writeups or link to external URLs
-- **Blog Collection** (`src/content/blog/`): Blog posts with frontmatter for title, description, publication date, tags, etc.
-- **Content Schema** (`src/content/config.ts`): Zod schemas defining the structure and validation for both collections
+- System font stack, 18px/1.5. Content wrapper 760px.
+- Dark header bar (`#212228`) with the avatar `public/assets/site/site-pic.PNG`, a
+  green (`#8ed4a6`) "Anti's Site" title and page links. Under 600px it becomes a
+  checkbox hamburger menu.
+- Beige page body `rgb(247,242,236)`, blue links `#2a7ae2`, grey meta text `#828282`.
+- A centered page heading with the circle divider (`PageHeading.astro`).
+- Code blocks use shiki `monokai` on a dark slate. Blockquotes are brown italic.
+  Post images are 80% wide with a grey border.
+- The site is light-only, with no theme toggle.
 
-### Page Structure
-- `src/pages/index.astro`: Main homepage, in order: hero (lensed starfield + Anti's line) -> manifesto (the xkcd strip) -> about -> featured projects (Astraedus showcase, then the two shipped-apps panels, then the project rows) -> latest writing -> contact
-- `src/pages/blog.astro`: Blog listing page
-- `src/pages/projects.astro`: Projects showcase page
-- `src/pages/blog/[slug].astro`: Dynamic blog post pages
-- `src/pages/projects/[slug].astro`: Dynamic project detail pages
+## Layout of the code
 
-### Components
-- **Visual system: read `DESIGN.md` first.** The 2026-09-21 "Observatory" revamp: near-black space, starlight-gold accent, Instrument Serif for headings/voice lines, JetBrains Mono for meta, Inter body, flat editorial layout (rows + hairlines, no glass cards, no pills, motion budget spent only on the hero sky and the Astraedus emblem). Tokens live in `Layout.astro`; legacy names (`--primary-color`, `--glass-*`, `--radius-lg/xl`) are mapped onto the new tokens so old code degrades gracefully, but new code should use the new names.
-- `src/components/`: Reusable Astro components for sections (Hero, Manifesto, About, Projects, Writing, Contact, Navbar, Footer)
-  - `HeroSection.astro` + `src/utils/observatory-sky.js`: the first screen. The canvas is a 3-layer parallax starfield with a real point-mass gravitational lens (theta+/theta- images, Einstein ring), an idle Lissajous wander confined to the upper sky, pointer-follow while hovered, occasional meteors, theme-aware colors (parchment star chart in light), a static render under `prefers-reduced-motion`, and it pauses when offscreen. The headline is Anti's own About line.
-  - `ManifestoSection.astro`: the xkcd #137 strip that used to BE the hero, now one beat down with credit.
-  - `AstraedusShowcase.astro`: The first, full-width row of Featured Projects: the Astraedus autonomous-agent card linking to github.com/astraedus. The ouroboros (`public/images/astraedus-ouroboros.svg`, vectorised from the GitHub avatar) is painted through a CSS `mask-image`, so the same silhouette is monochrome at rest and an animated fire gradient on hover; rings, embers and the background wash all swap cool -> warm on hover. Tagline is a constant in the frontmatter.
-  - `ShippedAppsRow.astro`: The second row of Featured Projects: two larger cards for the shipped Android apps (Nudge, SoulSync). Card copy (tagline, badges, the "why" quote) is defined in the component's frontmatter, while images and links are pulled from the projects collection via `getEntry` so they stay single-sourced with the project pages. Formerly a standalone `AppsSection`; the `#apps` id is kept on the row for old deep links.
-  - `ProjectGrid.astro` accepts an `exclude` prop (array of slugs); `ProjectsSection` passes `['nudge', 'soulsync']` so the apps are not shown twice.
-- `src/layouts/`: Base layouts including main Layout.astro with global styles and metadata
-  - `src/layouts/BlogPost.astro`: Legacy blog post layout (not currently used)
+- `src/layouts/Layout.astro`: head (SEO, OG/Twitter, canonical, `rel="me"`/author
+  link to fowdar.dev, KaTeX CSS, RSS alternate, Cloudflare Web Analytics), header,
+  `main.page-content > .wrapper`, footer.
+- `src/layouts/Page.astro`: the old "page" layout for Markdown pages (`about.md`).
+- `src/components/`: `Header`, `Footer` (author, social icons and RSS), `PageHeading`,
+  `Comments` (giscus, mapped by pathname, light theme), `StructuredData` (JSON-LD),
+  and `Redirect` (meta-refresh page).
+- `src/lib/site.ts`: site constants (title, author "Yuvraj Fowdar (antiraedus)",
+  `PORTFOLIO_URL`), `getPublishedPosts()`, `formatDate()` ("Aug 7, 2021"),
+  `readTime()` (the old Jekyll rule: nothing under 250 words, else floor(words/250)
+  minutes), `isGold()`.
+- `src/lib/feed.ts`: the RSS feed, served at both `/rss.xml` and `/feed.xml`.
+- `src/lib/legacy.ts`: old-URL redirects (see below).
 
-### Blog Post Rendering
-**Important**: Blog posts are rendered using the dynamic page template at `src/pages/blog/[slug].astro`, NOT the `BlogPost.astro` layout. This template handles:
-- Hero image display (`.featured-image` class)
-- Blog metadata and tags
-- Content rendering
-- Navigation back to blog listing
+### Pages
+- `/` (`index.astro`): "Home" heading, the "Hey! 👋" intro with the old
+  days-until-2036 counter, the one-line pointer to fowdar.dev, then the post list
+  (date and read time, title, excerpt = `description`).
+- `/archive/`: all posts grouped by month, as the old archive.html did.
+- `/about/` (`about.md`): short About, from the old about.md.
+- `/blog/<slug>/`: posts. Title, date (• Modified date), read time, content, comments.
+- `/404`: the old 404 text.
+- Redirect-only pages (meta refresh, `noindex`, left out of the sitemap):
+  - `/:year/:month/:day/:title/` and `/blog/:year/:month/:day/:title/`: old Jekyll
+    permalinks, mapped to `/blog/<slug>/`. They are derived from each post's filename
+    date and its `pubDate`. Odd dates from the old Jekyll front matter go in
+    `EXTRA_LEGACY_PATHS`.
+  - `/projects/` and `/projects/<slug>/`: go to `https://fowdar.dev/projects[/<slug>]`
+    (`MOVED_PROJECT_SLUGS`).
+  - `/blog/`: goes to `/`.
 
-### Utilities
-- `src/utils/projects.ts`: Helper functions for working with project data including filtering, sorting, and formatting
+## Posts
 
-### Styling
-Global styles are defined in `src/layouts/Layout.astro` with CSS custom properties for theming. The site uses Inter font from Google Fonts.
+Posts are Markdown files in `src/content/blog/`. The schema is in
+`src/content/config.ts`. Filenames are `YYYY-MM-DD-title.md`, and the filename is the
+URL slug. **Never rename a published post's file**: that changes its URL, its giscus
+thread and its RSS guid.
 
-**Light-theme overrides inside component `<style>` blocks MUST use `:global([data-theme="light"]) .selector`.** A bare `[data-theme="light"] .selector` gets scoped by Astro to `[data-astro-cid-x][data-theme="light"] ...`, and since `<html>` never carries the scope attribute the rule silently never matches (every such rule on the site was dead CSS until 2026-09-21). Verify a new override with `getComputedStyle` in the browser, not by reading the source.
+Frontmatter: `title`, `description` (shown as the home-page excerpt and may contain
+inline HTML), `pubDate`, optional `updatedDate`, `heroImage` (only used as the
+OG/Twitter image, not rendered), `tags`, `draft`, `hideFromLatest`.
 
-## Content Management
+- `draft: true` removes the post entirely: no page, no listing, no feed entry.
+- `hideFromLatest: true` keeps the page, the archive entry and the feed entry, but
+  leaves the post off the home list.
+- A `gold` tag gives the title the purple-gold gradient in the home list.
+- Math: `remark-math` with `rehype-katex`. Multi-line display math needs `$$` alone on
+  its own line, both opening and closing. If you write `$$\begin{aligned}` ...
+  `\end{aligned}$$`, the block never closes and swallows the rest of the post.
+- A heading named "Contents" gets an auto-generated TOC (`remark-toc`), styled as the
+  old boxed TOC.
+- Images go in `public/blog/...` and are referenced as `/blog/...`.
 
-### Adding Projects
-1. Create a new `.md` file in `src/content/projects/`
-2. Follow the schema defined in `src/content/config.ts` for frontmatter
-3. Include required fields: title, description, image, technologies, status, startDate, category
-4. Set `hasWriteup: true` for projects with detailed content or `hasWriteup: false` for external links
-5. For external projects, provide `externalUrl` to redirect users to GitHub repos or live applications
+## Feeds and SEO
 
-### Adding Blog Posts
-1. Create a new `.md` file in `src/content/blog/`
-2. Follow the blog schema for frontmatter with title, description, pubDate, and optional tags
-
-### Project Status Values
-- `completed`: Finished projects
-- `in-progress`: Currently active projects  
-- `planned`: Future projects
-
-### Project Types
-- **Writeup Projects** (`hasWriteup: true`): Projects with detailed case studies and content. These display a book icon (📖) and "Read More" button
-- **External Projects** (`hasWriteup: false`): Projects that redirect to external URLs. These show "View Project" and link directly to GitHub repos or live applications
-
-## Key Files to Understand
-- `src/content/config.ts`: Content collection schemas and validation
-- `src/utils/projects.ts`: Project data utilities and helper functions
-- `src/layouts/Layout.astro`: Base layout with global styles and metadata
-- `astro.config.mjs`: Astro configuration including markdown syntax highlighting
+- `/rss.xml` and `/feed.xml` (the old jekyll-feed URL) are the same feed. Item
+  links/guids are `/blog/<slug>/`. Keep them stable, or readers will see duplicates.
+- Each page has a canonical URL, OG/Twitter tags, `meta author` "Yuvraj Fowdar
+  (antiraedus)" and `rel="me"`/`rel="author"` links to https://fowdar.dev. Posts also
+  have BlogPosting JSON-LD with the author `Person` (url fowdar.dev, sameAs
+  GitHub/YouTube).
+- The sitemap comes from `@astrojs/sitemap`. Redirect pages are filtered out in
+  `astro.config.mjs`.

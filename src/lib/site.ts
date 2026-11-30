@@ -1,0 +1,63 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export const SITE_TITLE = "Anti's Site";
+export const SITE_SUBTITLE = "Anti's Site of Wonderousness";
+export const SITE_DESCRIPTION =
+  "Anti's blog: projects I've done, thoughts I've had and data I've collected.";
+
+// The professional portfolio lives on its own domain now.
+export const PORTFOLIO_URL = 'https://fowdar.dev';
+
+export const AUTHOR = {
+  name: 'Yuvraj Fowdar',
+  handle: 'antiraedus',
+  display: 'Yuvraj Fowdar (antiraedus)',
+  url: PORTFOLIO_URL,
+  sameAs: [
+    PORTFOLIO_URL,
+    'https://github.com/Antimatter543',
+    'https://www.youtube.com/@antiraedus',
+  ],
+};
+
+export const SOCIAL_LINKS = [
+  { platform: 'github', url: 'https://github.com/Antimatter543' },
+  { platform: 'youtube', url: 'https://www.youtube.com/@antiraedus' },
+] as const;
+
+export type Post = CollectionEntry<'blog'>;
+
+/** All non-draft posts, newest first. */
+export async function getPublishedPosts(): Promise<Post[]> {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+}
+
+export const postUrl = (post: Post) => `/blog/${post.slug}`;
+
+/** minima's date_format "%b %-d, %Y", e.g. "Aug 7, 2021". Dates are UTC midnights. */
+export function formatDate(date: Date): string {
+  return date.toLocaleDateString('en-US', {
+    year: 'numeric',
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'UTC',
+  });
+}
+
+/**
+ * The old Jekyll read_times.html: words counted on the post with markup
+ * stripped, nothing shown under 250 words, otherwise floor(words / 250).
+ */
+export function readTime(body: string): string | null {
+  const text = body
+    .replace(/<!--[\s\S]*?-->/g, ' ')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/[#>*_`|~\-=]+/g, ' ');
+  const words = text.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+  if (words < 250) return null;
+  return `${Math.floor(words / 250)} minute read`;
+}
+
+export const isGold = (post: Post) => post.data.tags.includes('gold');

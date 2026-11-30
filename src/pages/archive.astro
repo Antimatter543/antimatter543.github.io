@@ -1,0 +1,39 @@
+---
+// Archive: the old archive.html, newest first, a heading per month
+// ("August 2021") and "» Title" links underneath.
+import Layout from '../layouts/Layout.astro';
+import PageHeading from '../components/PageHeading.astro';
+import { getPublishedPosts, postUrl, type Post } from '../lib/site';
+
+const posts = await getPublishedPosts();
+
+const groups: { label: string; posts: Post[] }[] = [];
+for (const post of posts) {
+  const label = post.data.pubDate.toLocaleDateString('en-US', {
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+  const last = groups[groups.length - 1];
+  if (last && last.label === label) last.posts.push(post);
+  else groups.push({ label, posts: [post] });
+}
+---
+
+<Layout title="Archive" description="Every post on Anti's Site, by month.">
+  <article class="post">
+    <header class="post-header">
+      <PageHeading title="Archive" />
+    </header>
+    <div class="post-content archive">
+      {groups.map((g) => (
+        <Fragment>
+          <h3>{g.label}</h3>
+          {g.posts.map((post) => (
+            <Fragment><a href={postUrl(post)}>» {post.data.title}</a><br /></Fragment>
+          ))}
+        </Fragment>
+      ))}
+    </div>
+  </article>
+</Layout>

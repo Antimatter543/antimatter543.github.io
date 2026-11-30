@@ -1,0 +1,21 @@
+---
+// The old Jekyll "page" layout, usable from Markdown pages (src/pages/*.md)
+// via `layout: ../layouts/Page.astro` with `title` and `description`.
+import Layout from './Layout.astro';
+import PageHeading from '../components/PageHeading.astro';
+
+const { frontmatter } = Astro.props as {
+  frontmatter: { title: string; description?: string };
+};
+---
+
+<Layout title={frontmatter.title} description={frontmatter.description}>
+  <article class="post">
+    <header class="post-header">
+      <PageHeading title={frontmatter.title} />
+    </header>
+    <div class="post-content">
+      <slot />
+    </div>
+  </article>
+</Layout>

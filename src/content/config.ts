@@ -1,61 +1,26 @@
-// 1. Import utilities from `astro:content`
 import { z, defineCollection } from 'astro:content';
 
-// 2. Define a schema for projects
-const projectsCollection = defineCollection({
-  type: 'content',
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    image: z.string(),
-    imageAlt: z.string(),
-    technologies: z.array(z.string()),
-    hasWriteup: z.boolean().default(false),
-    externalUrl: z.string().url().optional(),
-    liveUrl: z.string().url().optional(),
-    githubUrl: z.string().url().optional(),
-    blogUrl: z.string().optional(),
-    featured: z.boolean().default(false),
-    status: z.enum(['completed', 'in-progress', 'planned']),
-    startDate: z.string().transform((str) => new Date(str)),
-    endDate: z.string().transform((str) => new Date(str)).optional(),
-    category: z.string(),
-  })
-});
-
-// 3. Define a schema for blog posts
+// Blog posts. `draft: true` posts get no page, no feed entry and no listing.
+// `hideFromLatest: true` posts get a page (and stay in the archive and feed)
+// but are left off the home page list.
 const blogCollection = defineCollection({
   type: 'content',
   schema: z.object({
     title: z.string(),
+    // Shown as the excerpt under the title on the home page (minima
+    // `show_excerpts`). May contain inline HTML, as the old Jekyll excerpts did.
     description: z.string(),
     pubDate: z.string().transform((str) => new Date(str)),
     updatedDate: z.string().transform((str) => new Date(str)).optional(),
+    // Only used for the OG/Twitter card image; not rendered on the page.
     heroImage: z.string().optional(),
+    // A 'gold' tag gives the title the old purple-gold gradient in lists.
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
     hideFromLatest: z.boolean().default(false),
   }),
 });
 
-// 4. Define a schema for creative content
-const creativesCollection = defineCollection({
-  type: 'content',
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    pubDate: z.string().transform((str) => new Date(str)),
-    updatedDate: z.string().transform((str) => new Date(str)).optional(),
-    category: z.enum(['poem', 'story', 'quote', 'thought']),
-    tags: z.array(z.string()).default([]),
-    draft: z.boolean().default(false),
-    featured: z.boolean().default(false),
-  }),
-});
-
-// 5. Export collections
 export const collections = {
-  'projects': projectsCollection,
-  'blog': blogCollection,
-  'creatives': creativesCollection,
+  blog: blogCollection,
 };

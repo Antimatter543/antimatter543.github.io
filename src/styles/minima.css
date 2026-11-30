@@ -1,0 +1,694 @@
+/*
+ * A hand port of the old Jekyll site's stylesheet: minima (classic skin) plus
+ * Anti's _sass/minima/custom-variables.scss and custom-styles.scss, with the
+ * Sass variables resolved to the values they had at build time.
+ * Source: ~/Projects/antimatter543.github.io-old/_sass/minima/
+ *
+ * Resolved values worth knowing:
+ *   base font 18px / 1.5, system font stack, weight 400 (1rem = 18px)
+ *   small font 14px (computed from the 16px default before the override)
+ *   spacing unit 20px, content width 800px -> wrapper 760px + 20px padding
+ *   text #212228, body bg #fdfdfd, page-content bg rgb(247,242,236)
+ *   header bg #212228, header/nav text #8ed4a6, links #2a7ae2
+ *   brand grey #828282, light border #e8e8e8
+ */
+
+:root {
+  --spacing-unit: 20px;
+  --text-color: #212228;
+  --background-color: #fdfdfd;
+  --page-background-color: rgb(247, 242, 236);
+  --brand-color: #828282;
+  --brand-color-dark: #424242;
+  --border-color-01: #e8e8e8;
+  --border-color-02: #dbdbdb;
+  --link-base-color: #2a7ae2;
+  --link-visited-color: #2a7ae2;
+  --link-hover-color: #111111;
+  --nav-color: #8ed4a6;
+  --nav-bg-colour: #212228;
+  --nav-padding: 15px;
+  --code-background-color: rgba(47, 48, 57, 0.9);
+  --table-text-color: #3f3f3f;
+  --table-zebra-color: #f7f7f7;
+  --table-header-bg-color: #f0f0f0;
+  --table-header-border: #e0e0e0;
+  --base-font-family: -apple-system, system-ui, BlinkMacSystemFont, "Segoe UI", "Segoe UI Emoji", "Segoe UI Symbol", "Apple Color Emoji", Roboto, Helvetica, Arial, sans-serif;
+  --code-font-family: "Menlo", "Inconsolata", "Consolas", "Roboto Mono", "Ubuntu Mono", "Liberation Mono", "Courier New", monospace;
+  color-scheme: light;
+}
+
+/* ---------- _base.scss ---------- */
+
+html {
+  font-size: 18px;
+}
+
+body, h1, h2, h3, h4, h5, h6,
+p, blockquote, pre, hr,
+dl, dd, ol, ul, figure {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font: 400 18px/1.5 var(--base-font-family);
+  color: var(--text-color);
+  background-color: var(--background-color);
+  -webkit-text-size-adjust: 100%;
+  font-feature-settings: "kern" 1;
+  font-kerning: normal;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  overflow-wrap: break-word;
+}
+
+h1, h2, h3, h4, h5, h6,
+p, blockquote, pre,
+ul, ol, dl, figure {
+  margin-bottom: calc(var(--spacing-unit) * 0.5);
+}
+
+hr {
+  margin-top: var(--spacing-unit);
+  margin-bottom: var(--spacing-unit);
+}
+
+main {
+  display: block;
+}
+
+img {
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+figure > img {
+  display: block;
+}
+
+figcaption {
+  font-size: 14px;
+}
+
+ul, ol {
+  margin-left: var(--spacing-unit);
+}
+
+li > ul,
+li > ol {
+  margin-bottom: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 400;
+}
+
+a {
+  color: var(--link-base-color);
+  text-decoration: none;
+}
+
+a:visited {
+  color: var(--link-visited-color);
+}
+
+a:hover {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+
+.social-media-list a:hover {
+  text-decoration: none;
+}
+
+/* minima blockquote, then custom-styles' brown override */
+blockquote {
+  color: rgba(110, 75, 8, 0.616);
+  border-left: 4px solid rgb(156, 91, 6);
+  padding-left: calc(var(--spacing-unit) * 0.5);
+  font-size: 1.125rem;
+  font-style: italic;
+}
+
+blockquote > :last-child {
+  margin-bottom: 0;
+}
+
+blockquote i,
+blockquote em {
+  font-style: normal;
+}
+
+pre,
+code {
+  font-family: var(--code-font-family);
+  font-size: 0.9375em;
+  border: 1px solid var(--border-color-01);
+  border-radius: 3px;
+  background-color: var(--code-background-color);
+}
+
+code {
+  padding: 1px 5px;
+}
+
+/* custom-styles: "the way codeblocks look from contrast template", with the
+   dark rouge/monokai block colours (shiki's monokai theme supplies tokens) */
+pre {
+  border-radius: 2px;
+  font-size: 0.8em;
+  margin: 1.5em 0;
+  padding: 0.8em 1.2em;
+  overflow-x: auto;
+  color: #ffffff;
+}
+
+pre.astro-code {
+  background-color: var(--code-background-color) !important;
+}
+
+pre > code {
+  border: 0;
+  padding: 0;
+  background: none;
+  font-size: inherit;
+}
+
+:not(pre) > code {
+  font-size: 0.9em;
+  opacity: 0.7;
+  border-radius: 2px;
+  margin: 0 0.1em;
+  padding: 0.2em 0.4em;
+  background: rgba(144, 145, 148, 0.15);
+}
+
+.wrapper {
+  max-width: calc(800px - var(--spacing-unit));
+  margin-right: auto;
+  margin-left: auto;
+  padding-right: calc(var(--spacing-unit) * 0.5);
+  padding-left: calc(var(--spacing-unit) * 0.5);
+}
+
+.wrapper::after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+@media screen and (min-width: 800px) {
+  .wrapper {
+    max-width: calc(800px - (var(--spacing-unit) * 2));
+    padding-right: var(--spacing-unit);
+    padding-left: var(--spacing-unit);
+  }
+}
+
+.grey {
+  color: #828282;
+}
+
+.svg-icon {
+  width: 1.25em;
+  height: 1.25em;
+  display: inline-block;
+  fill: currentColor;
+  vertical-align: text-bottom;
+}
+
+table {
+  margin-bottom: var(--spacing-unit);
+  width: 100%;
+  text-align: left;
+  color: var(--table-text-color);
+  border-collapse: collapse;
+  border: 1px solid var(--border-color-01);
+}
+
+table tr:nth-child(even) {
+  background-color: var(--table-zebra-color);
+}
+
+table th,
+table td {
+  padding: calc(var(--spacing-unit) * 0.333333) calc(var(--spacing-unit) * 0.5);
+}
+
+table th {
+  background-color: var(--table-header-bg-color);
+  border: 1px solid var(--table-header-border);
+}
+
+table td {
+  border: 1px solid var(--border-color-01);
+}
+
+@media screen and (max-width: 800px) {
+  table {
+    display: block;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- _layout.scss + custom navbar ---------- */
+
+.site-header {
+  border-top: 0;
+  border-bottom: 0;
+  min-height: calc(var(--spacing-unit) * 1.865);
+  line-height: 60.75px; /* 1.5 * 18px * 2.25 */
+  position: relative;
+  background-color: var(--nav-bg-colour);
+  color: var(--nav-color);
+  padding-left: var(--nav-padding);
+  padding-right: var(--nav-padding);
+}
+
+.site-header img {
+  padding-right: var(--nav-padding);
+}
+
+.site-logo {
+  float: left;
+}
+
+.site-title,
+.site-title:visited {
+  color: var(--nav-color);
+  font-size: 30px;
+  font-weight: normal;
+  letter-spacing: -1px;
+  margin-bottom: 0;
+  float: left;
+}
+
+.site-title:hover {
+  color: var(--nav-color);
+}
+
+@media screen and (max-width: 600px) {
+  .site-title {
+    padding-right: 45px;
+  }
+}
+
+.site-nav {
+  position: absolute;
+  top: 9px;
+  right: calc(var(--spacing-unit) * 0.5);
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color-01);
+  border-radius: 5px;
+  text-align: right;
+}
+
+.site-nav .nav-trigger {
+  display: none;
+}
+
+.site-nav .menu-icon {
+  float: right;
+  width: 36px;
+  height: 26px;
+  line-height: 0;
+  padding-top: 10px;
+  text-align: center;
+}
+
+.site-nav .menu-icon > svg path {
+  fill: var(--brand-color-dark);
+}
+
+.site-nav label[for="nav-trigger"] {
+  display: block;
+  float: right;
+  width: 36px;
+  height: 36px;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.site-nav input ~ .trigger {
+  clear: both;
+  display: none;
+}
+
+.site-nav input:checked ~ .trigger {
+  display: block;
+  padding-bottom: 5px;
+}
+
+.site-nav .page-link {
+  color: var(--nav-color);
+  line-height: 1.5;
+  display: block;
+  padding: 0 15px;
+  margin-left: 20px;
+  margin-right: 0;
+  font-weight: 450;
+}
+
+@media screen and (min-width: 600px) {
+  .site-nav {
+    position: static;
+    float: right;
+    border: none;
+    background-color: inherit;
+  }
+
+  .site-nav label[for="nav-trigger"],
+  .site-nav .menu-icon {
+    display: none;
+  }
+
+  .site-nav input ~ .trigger {
+    display: block;
+  }
+
+  .site-nav .page-link {
+    display: inline;
+    margin-left: auto;
+  }
+}
+
+.site-footer {
+  border-top: 1px solid var(--border-color-01);
+  padding: var(--spacing-unit) 0;
+}
+
+.contact-list,
+.social-media-list {
+  list-style: none;
+  margin-left: 0;
+}
+
+.footer-col-wrapper,
+.social-links {
+  font-size: 0.9375rem;
+  color: var(--brand-color);
+}
+
+.footer-col {
+  margin-bottom: calc(var(--spacing-unit) * 0.5);
+}
+
+.footer-col a,
+.footer-col a:visited {
+  color: inherit;
+}
+
+@media screen and (min-width: 600px) {
+  .footer-col-wrapper {
+    display: flex;
+  }
+
+  .footer-col {
+    width: calc(100% - (var(--spacing-unit) / 2));
+    padding: 0 calc(var(--spacing-unit) * 0.5);
+  }
+
+  .footer-col:first-child {
+    padding-right: calc(var(--spacing-unit) * 0.5);
+    padding-left: 0;
+  }
+
+  .footer-col:last-child {
+    padding-right: 0;
+    padding-left: calc(var(--spacing-unit) * 0.5);
+  }
+}
+
+.page-content {
+  padding: var(--spacing-unit) 0;
+  flex: 1 0 auto;
+  background-color: var(--page-background-color);
+}
+
+.page-heading {
+  font-size: 2rem;
+  text-align: center;
+}
+
+.post-list {
+  margin-left: 0;
+  list-style: none;
+}
+
+.post-list > li {
+  margin-bottom: var(--spacing-unit);
+}
+
+.post-meta {
+  font-size: 14px;
+  color: var(--brand-color);
+  padding-bottom: 10px;
+}
+
+.post-link {
+  display: block;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.purple-gradient {
+  background: linear-gradient(45deg, #8A2BE2 0%, #e7d912 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 450;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  line-height: 1.3;
+}
+
+.portfolio-line {
+  margin-bottom: var(--spacing-unit);
+}
+
+/* Archive (the old archive.html: month headings, "» Title" links) */
+.archive h3 {
+  margin-top: var(--spacing-unit);
+}
+
+/* ---------- Posts ---------- */
+
+.post-header {
+  margin-bottom: var(--spacing-unit);
+}
+
+.post-title,
+.post-content h1 {
+  font-size: 2.625rem;
+  letter-spacing: -1px;
+  line-height: 1.15;
+}
+
+.post-content {
+  margin-bottom: var(--spacing-unit);
+}
+
+.post-content h1, .post-content h2, .post-content h3,
+.post-content h4, .post-content h5, .post-content h6,
+.post-content p, .post-content blockquote, .post-content pre,
+.post-content ul, .post-content ol, .post-content dl, .post-content figure {
+  margin: var(--spacing-unit) 0;
+}
+
+.post-content h1, .post-content h2, .post-content h3,
+.post-content h4, .post-content h5, .post-content h6 {
+  letter-spacing: -1px;
+  margin-top: calc(var(--spacing-unit) * 1.5);
+}
+
+.post-content h2 { font-size: 1.75rem; }
+.post-content h3 { font-size: 1.375rem; }
+.post-content h4 { font-size: 1.25rem; }
+.post-content h5 { font-size: 1.125rem; }
+.post-content h6 { font-size: 1.0625rem; }
+
+@media screen and (min-width: 800px) {
+  .post-content h2 { font-size: 2rem; }
+  .post-content h3 { font-size: 1.625rem; }
+}
+
+.post-content ul,
+.post-content ol {
+  padding-left: 20px;
+}
+
+.post-content li > ul,
+.post-content li > ol {
+  margin: 0;
+}
+
+.post img {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+  width: 80%;
+  border: 1px solid #999;
+}
+
+p:has(> img:only-child) {
+  margin-bottom: 0;
+}
+
+.post-content .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+.post-content iframe {
+  max-width: 100%;
+}
+
+.caption {
+  color: #555;
+  font-size: 14px;
+  text-align: center;
+}
+
+/* Footnotes (GFM footnotes render as section.footnotes) */
+.footnotes::before {
+  content: "Footnotes:";
+  font-weight: 500;
+  font-size: 25px;
+}
+
+.footnotes {
+  margin: 30px 20px;
+}
+
+.footnotes p {
+  margin: 10px;
+  color: #515151;
+}
+
+.reversefootnote,
+.data-footnote-backref {
+  font-family: sans-serif;
+}
+
+/* Table of contents: the old kramdown #markdown-toc box. remark-toc fills
+   the list after a "Contents" / "Table of Contents" heading. */
+.post-content :is(h2, h3)[id*="contents"] + ul {
+  border: 1px solid #3b3838;
+  padding: 1.5em;
+  list-style: decimal;
+  display: inline-block;
+}
+
+.post-content :is(h2, h3)[id*="contents"] + ul ul {
+  margin: 0.2em 0;
+}
+
+/* Tooltips used in a few posts */
+a.tooltip {
+  outline: none;
+}
+
+a.tooltip:hover {
+  text-decoration: none;
+}
+
+a.tooltip span {
+  z-index: 10;
+  display: none;
+  padding: 14px 20px;
+  margin-top: -30px;
+  margin-left: 28px;
+  width: 500px;
+  line-height: 25px;
+}
+
+a.tooltip:hover span {
+  display: inline;
+  position: absolute;
+  color: #fff;
+  border: 1px solid #DCA;
+  background: #555;
+  border-radius: 4px;
+  box-shadow: 5px 5px 8px #CCC;
+}
+
+/* ---------- Page divider under page headings ---------- */
+
+.page-divider {
+  display: block;
+  width: 50%;
+  margin-left: auto;
+  margin-right: auto;
+  border-top: 1px solid #ddd;
+  height: 10px;
+}
+
+.page-divider .one {
+  position: relative;
+  top: -9px;
+  display: block;
+  background: #ddd;
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 50%;
+}
+
+.page-divider .two {
+  position: relative;
+  top: -26px;
+  display: block;
+  background: #fff;
+  width: 16px;
+  height: 16px;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 50%;
+}
+
+/* ---------- Social icons (footer) ---------- */
+
+.social-media-list {
+  display: table;
+  margin: 0 auto;
+}
+
+.social-media-list li {
+  float: left;
+  margin: 5px 10px 5px 0;
+}
+
+.social-media-list li:last-of-type {
+  margin-right: 0;
+}
+
+.social-media-list li a {
+  display: block;
+  padding: 10px 12px;
+  border: 1px solid var(--border-color-01);
+}
+
+.social-media-list li a:hover {
+  border-color: var(--border-color-02);
+}
+
+.social-links::after {
+  content: "";
+  display: table;
+  clear: both;
+}

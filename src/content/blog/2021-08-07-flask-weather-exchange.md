@@ -11,7 +11,7 @@ heroImage: "/images/projects/flaskweather2.png"
 # Summary
 There's a register page, login page, and dashboard page - all working. You can register whatever you want (as long as it's valid), and the details will be stored in a database. Don't worry, the password is hashed with SHA256 so an attacker can't *immediately* just read your password and go 'Huh.'
 
-![Image](/assets/random/flaskweather.png "Dashboard page")
+![Image](/blog/random/flaskweather.png "Dashboard page")
 
 
 Once you're in, the dashboard displays data from the Bureau of Meteorology's API (it's just a link that spouts a big json). You can actually zoom in and interact with the graphs which isn't shown in the video (thanks, plotly!). On the left, you can see the 'Raspberry Pi' data. Since our expectation of what the assignment was had to be changed 3 times, we didn't end up learning the Raspberry Pi. Instead, I simply randomised the pi data by basing the random range from the BOM data ± an error margin. 
