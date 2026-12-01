@@ -76,6 +76,17 @@ const structuredData = {
     <hr />
     <Comments />
 
+    <!-- Footnotes go under the comments (Anti, 2026-12-01). They stay inside the post
+         content in the HTML (no-JS, RSS, SEO) and this moves them on load. -->
+    <div id="footnotes-slot" hidden><hr /></div>
+    <script is:inline>
+      (() => {
+        const fn = document.querySelector('.post-content section.footnotes');
+        const slot = document.getElementById('footnotes-slot');
+        if (fn && slot) { slot.appendChild(fn); slot.hidden = false; }
+      })();
+    </script>
+
     <a class="u-url" href={Astro.url.pathname} hidden></a>
   </article>
 </Layout>
