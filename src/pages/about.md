@@ -8,6 +8,17 @@ I'm a *human*, and I think universal function approximators are pretty cool! I'm
 a game theory enjoyer: **computation is based.** To put it simply, I like
 romanticising life.
 
+If you want to know what type of person I am: I'm the type to do nutrition and
+bioinformatics in a computer science degree, because... why not. The type to
+train neural networks with reinforcement learning to battle to the death in
+arenas, then make the training massively faster and run experiments to find the
+optimal PvP techniques.
+
+And the type to spend years debugging my own biology to find where my
+productivity was leaking: stress, exercise, sleep, diet, one variable at a time.
+Until the unexplained variance pointed at the one thing none of them could fix,
+my brain's dopamine handling. I had ADHD.
+
 Sometimes, I like having a gander at large problems, or just things to *think
 about*, playing with the ideas and seeing where they lead, what consequences they
 would have, even if the idea itself may sound out there or infeasible. It's just
