@@ -52,8 +52,9 @@ port of that Sass, with the variables resolved. Its header comment lists the key
 - `src/lib/legacy.ts`: old-URL redirects (see below).
 
 ### Pages
-- `/` (`index.astro`): "Home" heading, the "Hey! 👋" intro with the old
-  days-until-2036 counter, the one-line pointer to fowdar.dev, then the post list
+- `/` (`index.astro`): "Home" heading, the line "Solve intelligence first, then
+  solve everything else." (replaced the "Hey! 👋" intro, 2026-12-03), the xkcd 137
+  strip, the one-line pointer to fowdar.dev, then the post list
   (date and read time, title, excerpt = `description`).
 - `/archive/`: all posts grouped by month, as the old archive.html did.
 - `/about/` (`about.md`): short About, from the old about.md.
