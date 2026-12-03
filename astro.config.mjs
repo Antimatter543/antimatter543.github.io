@@ -2,6 +2,7 @@
 import { defineConfig } from 'astro/config';
 import remarkMath from 'remark-math';
 import remarkToc from 'remark-toc';
+import remarkObsidianImages from './scripts/remark-obsidian-images.mjs';
 import rehypeKatex from 'rehype-katex';
 import sitemap from '@astrojs/sitemap';
 
@@ -20,7 +21,7 @@ const isRedirectPage = (page) => {
 export default defineConfig({
   base: '/',
   markdown: {
-    remarkPlugins: [remarkMath, [remarkToc, { heading: 'Contents' }]],
+    remarkPlugins: [remarkMath, remarkObsidianImages, [remarkToc, { heading: 'Contents' }]],
     rehypePlugins: [rehypeKatex],
     shikiConfig: {
       // The old Jekyll site's code blocks were monokai on a dark slate.

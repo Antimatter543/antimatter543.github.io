@@ -4,13 +4,15 @@ description: Predictions for AI in 2027–2030, the bottlenecks to scientific pr
   and who controls what comes next.
 pubDate: '2026-11-29'
 updatedDate: '2026-12-03'
-tags: []
+tags:
+- '#verification'
+- '#simulators'
+- overseer
+- humanity
+- predictions
 draft: true
 hideFromLatest: false
 ---
-# AI Predictions 2027–2030
-Includes: *verification & simulators, overseers, an endgame of humanity, and predictions!*
-
 Before we begin, I want to tell you one thing. I want you to really understand this.
 
 ##### AI is the worst now that it will ever be.
@@ -24,7 +26,7 @@ It _cannot get any worse than having the capability of solving the Riemann hypot
 ### Preface
  *A year ago, the best model was Opus 4.5. It could not video edit for shit. Now? One of the most known open maths problems in the world has fallen.*
 
-Having witnessed enough change within the last 10 days (Riemann proof); 4 years (GPT release); 6 years (DALL-E avocado chair) it has spurred me to pick up the pen once more. I, being one for the scientific method, am going to make a set of falsifiable predictions -- or at least, something that will be very obviously true or false. Not mathematically obvious, but obvious (within reason) to most people who keep an eye on these things.
+Having witnessed enough change within the last 10 days (Riemann proof); 4 years (GPT release); 6 years (DALL-E avocado chair)[^10] it has spurred me to pick up the pen once more. I, being one for the scientific method, am going to make a set of falsifiable predictions -- or at least, something that will be very obviously true or false. Not mathematically obvious, but obvious (within reason) to most people who keep an eye on these things.
 
 As a sidenote, the AI bubble (in the world-changing way)[^4], in my humble opinion. Is complete horseshit. Again, it is ***2026*** and The **Riemann hypothesis** has fallen. The closest way to put this is that I feel as if I am awake during surgery. Painless, sure, but... It's quite uncomfortable. The "AI"  bubble is as much a bubble as the internet bubble was.  [^2]
 
@@ -110,3 +112,4 @@ There are so many ideas in this post that aren't fully fleshed out! And I'm goin
 [^7]: Mutually assured destruction - see John Von Neumann, and nukes.
 [^8]: This resembles the Gatekeeper scenario in Max Tegmark’s Life 3.0.
 [^9]: This is close to a tyrannical regime, except... Well, not really? It's basically a god that says "Don't make me. I will smite you. Otherwise, do whatever, I don't care if you go extinct or solve everything. Just don't make something that can seriously threaten me." Vs the (imo worst endgame) regime which would be the same as this, AND a set of assuredly nefarious human biases about how one should live and look and feel and experience existence. Ugh!
+[^10]: Here is a quick image I ripped off [Ethan Mollick](https://www.oneusefulthing.org/p/30-months-on-the-exponential-in-charts)![[Pasted image 20261203203315.png]]
