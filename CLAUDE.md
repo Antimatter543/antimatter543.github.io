@@ -82,6 +82,7 @@ inline HTML), `pubDate`, optional `updatedDate`, `heroImage` (only used as the
 OG/Twitter image, not rendered), `tags`, `draft`, `hideFromLatest`.
 
 - `draft: true` removes the post entirely: no page, no listing, no feed entry.
+  Exception: `BLOG_PREVIEW_DRAFTS=1 npm run dev` includes drafts locally; production builds still exclude them. Vault import: `~/Documents/The-Vault-Obsidian/scripts/README-blog-export.md`.
 - `hideFromLatest: true` keeps the page, the archive entry and the feed entry, but
   leaves the post off the home list.
 - A `gold` tag gives the title the purple-gold gradient in the home list.

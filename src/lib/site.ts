@@ -27,9 +27,10 @@ export const SOCIAL_LINKS = [
 
 export type Post = CollectionEntry<'blog'>;
 
-/** All non-draft posts, newest first. */
+/** Published posts, or drafts during an explicitly enabled local dev preview. */
 export async function getPublishedPosts(): Promise<Post[]> {
-  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  const previewDrafts = import.meta.env.DEV && process.env.BLOG_PREVIEW_DRAFTS === '1';
+  const posts = await getCollection('blog', ({ data }) => !data.draft || previewDrafts);
   return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
 }
 
