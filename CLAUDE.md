@@ -25,7 +25,7 @@ new aesthetic.** The original is at `~/Projects/antimatter543.github.io-old`
 (`_sass/minima/`, `_layouts/`, `_includes/`). `src/styles/minima.css` is a hand
 port of that Sass, with the variables resolved. Its header comment lists the key values:
 
-- System font stack, 16px/1.5 (was 18px; Anti found it one size too big, 2026-11-30). Content wrapper 760px.
+- System font stack, 18px/1.5 (restored at Anti's request, 2026-12-03). Content wrapper 760px.
 - Dark header bar (`#212228`) with the avatar `public/assets/site/site-pic.PNG`, a
   green (`#8ed4a6`) "@antiraedus" title and page links. Under 600px it becomes a
   checkbox hamburger menu.
