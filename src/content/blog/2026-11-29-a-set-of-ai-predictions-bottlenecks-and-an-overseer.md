@@ -15,22 +15,24 @@ hideFromLatest: false
 ---
 Before we begin, I want to tell you one thing. I want you to really understand this.
 
-##### AI is the worst now that it will ever be.
-
-### AI is the worst now that it will ever be.
-## AI is the worst now that it will ever be.
-## AI CANNOT GET ANY WORSE THAN IT CURRENTLY IS.
+<p><strong style="font-size: 1.05em">AI is the worst now that it will ever be.</strong></p>
+<p><strong style="font-size: 1.3em">AI is the worst now that it will ever be.</strong></p>
+<p><strong style="font-size: 1.6em">AI is the worst now that it will ever be.</strong></p>
+<p><strong style="font-size: 2em">AI CANNOT GET ANY WORSE THAN IT CURRENTLY IS.</strong></p>
 
 Do you get it? You do, right?  
 It _cannot get any worse than having the capability of solving the Riemann hypothesis_. Please understand this.
-### Preface
+
+## Contents
+
+## Preface
  *A year ago, the best model was Opus 4.5. It could not video edit for shit. Now? One of the most known open maths problems in the world has fallen.*
 
 Having witnessed enough change within the last 10 days (Riemann proof); 4 years (GPT release); 6 years (DALL-E avocado chair)[^10] it has spurred me to pick up the pen once more. I, being one for the scientific method, am going to make a set of falsifiable predictions -- or at least, something that will be very obviously true or false. Not mathematically obvious, but obvious (within reason) to most people who keep an eye on these things.
 
 As a sidenote, the AI bubble (in the world-changing way)[^4], in my humble opinion. Is complete horseshit. Again, it is ***2026*** and The **Riemann hypothesis** has fallen. The closest way to put this is that I feel as if I am awake during surgery. Painless, sure, but... It's quite uncomfortable. The "AI"  bubble is as much a bubble as the internet bubble was.  [^2]
 
-### My points:
+## My points:
 1. Sometime ~March-June 2027, some frontier lab will achieve significant scientific breakthroughs; likely within medicine / chemistry / drug discovery - I don't say this because it'll be the *first* thing it does that year that's interesting (perhaps more mathematical breakthroughs) but because it'll be the first thing it does *that garners significant attention from the outside world*. Not solve cancer type thing, but something... Non trivial, with drug discovery.
 
 2. In 2028, I venture to say some government will try to ungracefully assume some semblance of control/power of frontier labs moreso than they have. Hopefully it is a silly act. There are a lot of potential ways this could go, and hopefully the boring outcome of governments and frontier labs both agreeing to slow down and not enable authoritarian regimes will occur
