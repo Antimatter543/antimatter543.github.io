@@ -26,8 +26,6 @@ Before we begin, I want to tell you one thing. I want you to really understand t
 Do you get it? You do, right?  
 It _cannot get any worse than having the capability of solving the Riemann hypothesis_. Please understand this.
 
-![[predictions-timeline.png|Fun guesses: a big AI science breakthrough (Mar–Jul 2027), a government trying to control a frontier lab (2028, probably a bit later), something like AGI (2029–2032ish)]]
-
 ## Preface
  *A year ago, the best model was Opus 4.5. It could not video edit for shit. Now? One of the most known open maths problems in the world has fallen.*
 
@@ -36,6 +34,9 @@ Having witnessed enough change within the last 10 days (Riemann proof); 4 years 
 As a sidenote, the AI bubble (in the world-changing way)[^4], in my humble opinion. Is complete horseshit. Again, it is ***2026*** and The **Riemann hypothesis** has fallen. The closest way to put this is that I feel as if I am awake during surgery. Painless, sure, but... It's quite uncomfortable. The "AI"  bubble is as much a bubble as the internet bubble was.  [^2]
 
 ## My points:
+
+![[predictions-timeline.png|Fun guesses: a big AI science breakthrough (Mar–Jul 2027), a government trying to control a frontier lab (2028, probably a bit later), something like AGI (2029–2032ish)]]
+
 1. Sometime ~March-June 2027, some frontier lab will achieve significant scientific breakthroughs; likely within medicine / chemistry / drug discovery - I don't say this because it'll be the *first* thing it does that year that's interesting (perhaps more mathematical breakthroughs) but because it'll be the first thing it does *that garners significant attention from the outside world*. Not solve cancer type thing, but something... Non trivial, with drug discovery.
 
 2. In 2028, I venture to say some government will try to ungracefully assume some semblance of control/power of frontier labs moreso than they have. Hopefully it is a silly act. There are a lot of potential ways this could go, and hopefully the boring outcome of governments and frontier labs both agreeing to slow down and not enable authoritarian regimes will occur
