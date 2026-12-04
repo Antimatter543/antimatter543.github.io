@@ -26,6 +26,8 @@ Before we begin, I want to tell you one thing. I want you to really understand t
 Do you get it? You do, right?  
 It _cannot get any worse than having the capability of solving the Riemann hypothesis_. Please understand this.
 
+![[predictions-timeline.png|Three predictions, with error bars: a big AI science breakthrough (Mar–Jul 2027), a government trying to control a frontier lab (2028), something like AGI (~2030)]]
+
 ## Preface
  *A year ago, the best model was Opus 4.5. It could not video edit for shit. Now? One of the most known open maths problems in the world has fallen.*
 
