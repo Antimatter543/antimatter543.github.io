@@ -476,10 +476,6 @@ table td {
   line-height: 1.3;
 }
 
-.portfolio-line {
-  margin-bottom: var(--spacing-unit);
-}
-
 /* Archive (the old archive.html: month headings, "» Title" links) */
 .archive h3 {
   margin-top: var(--spacing-unit);

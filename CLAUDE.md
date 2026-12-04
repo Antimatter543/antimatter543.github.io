@@ -52,10 +52,10 @@ port of that Sass, with the variables resolved. Its header comment lists the key
 - `src/lib/legacy.ts`: old-URL redirects (see below).
 
 ### Pages
-- `/` (`index.astro`): "Home" heading, the line "Existence is absurdly
+- `/` (`index.astro`): "Home" heading, the centred line "Existence is absurdly
   interesting and we should try to make the most of it." (replaced the "Hey! 👋"
   intro, 2026-12-03), the xkcd 137
-  strip, the one-line pointer to fowdar.dev, then the post list
+  strip, then the post list (the fowdar.dev pointer moved to /about/, 2026-12-04)
   (date and read time, title, excerpt = `description`). Posts dated before
   `OLDER_POSTS_BEFORE` (2026-01-01, in `site.ts`) are listed under an "Older posts"
   divider (Anti, 2026-12-04: new posts are the full-send, opinionated ones).

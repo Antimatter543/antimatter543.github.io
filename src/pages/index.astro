@@ -1,6 +1,6 @@
 ---
-// Home: the old Jekyll home layout. Title + divider, a short intro, the
-// pointer to the portfolio, then every post (date, read time, title, excerpt).
+// Home: the old Jekyll home layout. Title + divider, a short centred intro, the
+// xkcd strip, then every post (date, read time, title, excerpt), older ones under a divider.
 import Layout from '../layouts/Layout.astro';
 import PageHeading from '../components/PageHeading.astro';
 import StructuredData from '../components/StructuredData.astro';
@@ -44,7 +44,7 @@ const structuredData = {
   <PageHeading title="Home" />
 
   <div class="home">
-    <h2>Existence is absurdly interesting and we should try to make the most of it.</h2>
+    <h2 class="intro">Existence is absurdly interesting and we should try to make the most of it.</h2>
 
     <figure class="xkcd">
       <a href="https://xkcd.com/137/" target="_blank" rel="noopener noreferrer">
@@ -53,10 +53,6 @@ const structuredData = {
       <figcaption><a href="https://xkcd.com/137/" target="_blank" rel="noopener noreferrer">xkcd #137, "Dreams"</a> by Randall Munroe</figcaption>
     </figure>
 
-    <p class="portfolio-line">
-      Interested in my professional work? Check out my portfolio &rarr;
-      <a href={PORTFOLIO_URL} rel="me author">fowdar.dev</a>
-    </p>
 
     <ul class="post-list">
       {recentPosts.map((post) => {
@@ -106,6 +102,7 @@ const structuredData = {
 </Layout>
 
 <style>
+  .intro { text-align: center; }
   .xkcd { margin: 1.5rem auto 2rem; text-align: center; }
   .xkcd img { display: block; margin: 0 auto; width: 100%; max-width: 420px; height: auto; }
   .xkcd figcaption { margin-top: 0.4rem; font-size: 0.85em; color: #828282; }
