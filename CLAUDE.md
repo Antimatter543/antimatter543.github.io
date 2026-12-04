@@ -91,8 +91,11 @@ OG/Twitter image, not rendered), `tags`, `draft`, `hideFromLatest`.
 - Math: `remark-math` with `rehype-katex`. Multi-line display math needs `$$` alone on
   its own line, both opening and closing. If you write `$$\begin{aligned}` ...
   `\end{aligned}$$`, the block never closes and swallows the rest of the post.
-- A heading named "Contents" gets an auto-generated TOC (`remark-toc`), styled as the
-  old boxed TOC.
+- A heading named "Contents" gets an auto-generated TOC (`scripts/remark-toc-insert.mjs`, built on
+  `mdast-util-toc`), styled as the old boxed TOC. It is *inserted* under the heading, so text after "Contents"
+  (e.g. an intro) is kept; plain `remark-toc` deleted it. After changing a remark plugin, clear `.astro/`
+  before a local build: the content cache keeps the old render.
+- Post headings sit close to the text below them (heading margin-bottom 0.4 unit, next element margin-top 0).
 - Images go in `public/blog/...` and are referenced as `/blog/...`.
 
 ## Feeds and SEO

@@ -13,6 +13,8 @@ tags:
 draft: false
 hideFromLatest: false
 ---
+## Contents
+
 Before we begin, I want to tell you one thing. I want you to really understand this.
 
 <p><strong style="font-size: 1.05em">AI is the worst now that it will ever be.</strong></p>
@@ -22,8 +24,6 @@ Before we begin, I want to tell you one thing. I want you to really understand t
 
 Do you get it? You do, right?  
 It _cannot get any worse than having the capability of solving the Riemann hypothesis_. Please understand this.
-
-## Contents
 
 ## Preface
  *A year ago, the best model was Opus 4.5. It could not video edit for shit. Now? One of the most known open maths problems in the world has fallen.*
