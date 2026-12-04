@@ -99,6 +99,7 @@ OG/Twitter image, not rendered), `tags`, `draft`, `hideFromLatest`.
   OG/Twitter card image when there is no `heroImage`. `heroImage` alone is card-only (old posts use it). The vault
   export script passes both through.
 - The post header (title, date) sits close to the first content (header margin 0.5 unit, first child margin-top 0).
+- Post images open in a lightbox on click (`<dialog id="lightbox">` + inline script in `blog/[slug].astro`); images inside links are skipped.
 - Post headings sit close to the text below them (heading margin-bottom 0.4 unit, next element margin-top 0).
 - Images go in `public/blog/...` and are referenced as `/blog/...`.
 

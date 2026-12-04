@@ -569,6 +569,53 @@ table td {
   border: 1px solid #999;
 }
 
+/* Image lightbox (post page): click an image to enlarge, click anywhere or Esc to close. */
+.post img.zoomable {
+  cursor: zoom-in;
+}
+
+.lightbox {
+  border: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  width: 100vw;
+  height: 100vh;
+  background: transparent;
+  cursor: zoom-out;
+}
+
+.lightbox[open] {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lightbox-in 160ms ease-out;
+}
+
+.lightbox::backdrop {
+  background: rgba(24, 21, 19, 0.82);
+  backdrop-filter: blur(3px);
+}
+
+.lightbox img,
+.post .lightbox img {
+  width: auto;
+  max-width: 94vw;
+  max-height: 92vh;
+  border: 0;
+  border-radius: 4px;
+  box-shadow: 0 12px 48px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes lightbox-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox[open] { animation: none; }
+}
+
 p:has(> img:only-child) {
   margin-bottom: 0;
 }

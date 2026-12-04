@@ -84,6 +84,29 @@ const structuredData = {
       })();
     </script>
 
+    <!-- Click a post image to see it larger; click anywhere or press Esc to close (Anti, 2026-12-04). -->
+    <dialog class="lightbox" id="lightbox" aria-label="Enlarged image">
+      <img alt="" />
+    </dialog>
+    <script is:inline>
+      (() => {
+        const box = document.getElementById('lightbox');
+        if (!box || typeof box.showModal !== 'function') return;
+        const big = box.querySelector('img');
+        document.querySelectorAll('article.post img').forEach((img) => {
+          if (img === big || img.closest('a')) return;      // linked images keep their link
+          img.classList.add('zoomable');
+          img.addEventListener('click', () => {
+            big.src = img.currentSrc || img.src;
+            big.alt = img.alt;
+            box.showModal();
+          });
+        });
+        box.addEventListener('click', () => box.close());
+        box.addEventListener('close', () => big.removeAttribute('src'));
+      })();
+    </script>
+
     <a class="u-url" href={Astro.url.pathname} hidden></a>
   </article>
 </Layout>
