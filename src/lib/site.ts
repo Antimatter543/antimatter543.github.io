@@ -64,5 +64,5 @@ export function readTime(body: string): string | null {
 export const isGold = (post: Post) => post.data.tags.includes('gold');
 
 /** Posts published before this date are listed under "Older posts" on the home page. */
-export const OLDER_POSTS_BEFORE = new Date('2026-01-01');
+export const OLDER_POSTS_BEFORE = new Date('2023-03-01');
 export const isOlderPost = (post: Post) => post.data.pubDate < OLDER_POSTS_BEFORE;
