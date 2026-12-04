@@ -454,6 +454,20 @@ table td {
   margin-bottom: var(--spacing-unit);
 }
 
+/* Optional picture under a post's excerpt (frontmatter previewImage). */
+.post-preview-image {
+  display: block;
+  margin-top: calc(var(--spacing-unit) * 0.5);
+}
+
+.post-preview-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--border-color-01);
+  border-radius: 4px;
+}
+
 .post-meta {
   font-size: 14px;
   color: var(--brand-color);
@@ -484,7 +498,16 @@ table td {
 /* ---------- Posts ---------- */
 
 .post-header {
-  margin-bottom: var(--spacing-unit);
+  margin-bottom: calc(var(--spacing-unit) * 0.5);
+}
+
+.post-header .post-meta {
+  padding-bottom: 0;
+}
+
+/* No extra gap above whatever opens the post (e.g. the Contents heading). */
+.post-content > :first-child {
+  margin-top: 0;
 }
 
 .post-title,

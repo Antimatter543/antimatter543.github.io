@@ -14,6 +14,9 @@ const blogCollection = defineCollection({
     updatedDate: z.string().transform((str) => new Date(str)).optional(),
     // Only used for the OG/Twitter card image; not rendered on the page.
     heroImage: z.string().optional(),
+    // Opt-in picture shown under the excerpt on the home page; also the OG/Twitter card image when
+    // there is no heroImage. Site path, e.g. /blog/obsidian/<post-file-name>/figure.png.
+    previewImage: z.string().optional(),
     // A 'gold' tag gives the title the old purple-gold gradient in lists.
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),

@@ -95,6 +95,10 @@ OG/Twitter image, not rendered), `tags`, `draft`, `hideFromLatest`.
   `mdast-util-toc`), styled as the old boxed TOC. It is *inserted* under the heading, so text after "Contents"
   (e.g. an intro) is kept; plain `remark-toc` deleted it. After changing a remark plugin, clear `.astro/`
   before a local build: the content cache keeps the old render.
+- `previewImage` (frontmatter, opt-in) shows a picture under the post's excerpt on the home page and is the
+  OG/Twitter card image when there is no `heroImage`. `heroImage` alone is card-only (old posts use it). The vault
+  export script passes both through.
+- The post header (title, date) sits close to the first content (header margin 0.5 unit, first child margin-top 0).
 - Post headings sit close to the text below them (heading margin-bottom 0.4 unit, next element margin-top 0).
 - Images go in `public/blog/...` and are referenced as `/blog/...`.
 

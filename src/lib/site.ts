@@ -36,6 +36,9 @@ export async function getPublishedPosts(): Promise<Post[]> {
 
 export const postUrl = (post: Post) => `/blog/${post.slug}`;
 
+/** A frontmatter image path as a URL: absolute URLs and /paths unchanged, bare paths rooted at the site. */
+export const imageUrl = (path: string) => (/^https?:\/\//.test(path) || path.startsWith('/') ? path : `/${path}`);
+
 /** minima's date_format "%b %-d, %Y", e.g. "Aug 7, 2021". Dates are UTC midnights. */
 export function formatDate(date: Date): string {
   return date.toLocaleDateString('en-US', {

@@ -5,7 +5,7 @@ import Layout from '../layouts/Layout.astro';
 import PageHeading from '../components/PageHeading.astro';
 import StructuredData from '../components/StructuredData.astro';
 import {
-  getPublishedPosts, postUrl, formatDate, readTime, isGold, isOlderPost,
+  getPublishedPosts, postUrl, imageUrl, formatDate, readTime, isGold, isOlderPost,
   SITE_TITLE, SITE_DESCRIPTION, AUTHOR, PORTFOLIO_URL,
 } from '../lib/site';
 
@@ -68,6 +68,11 @@ const structuredData = {
               </a>
             </h3>
             <p set:html={post.data.description} />
+            {post.data.previewImage && (
+              <a class="post-preview-image" href={postUrl(post)} tabindex="-1" aria-hidden="true">
+                <img src={imageUrl(post.data.previewImage)} alt="" loading="lazy" decoding="async" />
+              </a>
+            )}
           </li>
         );
       })}
@@ -94,6 +99,11 @@ const structuredData = {
               </a>
             </h3>
             <p set:html={post.data.description} />
+            {post.data.previewImage && (
+              <a class="post-preview-image" href={postUrl(post)} tabindex="-1" aria-hidden="true">
+                <img src={imageUrl(post.data.previewImage)} alt="" loading="lazy" decoding="async" />
+              </a>
+            )}
           </li>
         );
       })}

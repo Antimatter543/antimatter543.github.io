@@ -4,7 +4,7 @@
 import Layout from '../../layouts/Layout.astro';
 import Comments from '../../components/Comments.astro';
 import StructuredData from '../../components/StructuredData.astro';
-import { getPublishedPosts, formatDate, readTime, AUTHOR, PORTFOLIO_URL, SITE_TITLE, type Post } from '../../lib/site';
+import { getPublishedPosts, formatDate, imageUrl, readTime, AUTHOR, PORTFOLIO_URL, SITE_TITLE, type Post } from '../../lib/site';
 
 export async function getStaticPaths() {
   const posts = await getPublishedPosts();
@@ -15,11 +15,8 @@ const { entry } = Astro.props as { entry: Post };
 const { Content } = await entry.render();
 const rt = readTime(entry.body);
 
-const ogImage = entry.data.heroImage
-  ? (/^https?:\/\//.test(entry.data.heroImage) || entry.data.heroImage.startsWith('/')
-      ? entry.data.heroImage
-      : `/${entry.data.heroImage}`)
-  : '/profile-top.jpg';
+const cardImage = entry.data.heroImage ?? entry.data.previewImage;
+const ogImage = cardImage ? imageUrl(cardImage) : '/profile-top.jpg';
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 const plainDescription = entry.data.description.replace(/<[^>]+>/g, '').trim();
