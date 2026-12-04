@@ -10,7 +10,7 @@ tags:
 - overseer
 - humanity
 - predictions
-draft: true
+draft: false
 hideFromLatest: false
 ---
 Before we begin, I want to tell you one thing. I want you to really understand this.
