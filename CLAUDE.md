@@ -56,7 +56,9 @@ port of that Sass, with the variables resolved. Its header comment lists the key
   interesting and we should try to make the most of it." (replaced the "Hey! 👋"
   intro, 2026-12-03), the xkcd 137
   strip, the one-line pointer to fowdar.dev, then the post list
-  (date and read time, title, excerpt = `description`).
+  (date and read time, title, excerpt = `description`). Posts dated before
+  `OLDER_POSTS_BEFORE` (2026-01-01, in `site.ts`) are listed under an "Older posts"
+  divider (Anti, 2026-12-04: new posts are the full-send, opinionated ones).
 - `/archive/`: all posts grouped by month, as the old archive.html did.
 - `/about/` (`about.md`): short About, from the old about.md.
 - `/blog/<slug>/`: posts. Title, date (• Modified date), read time, content, comments.
