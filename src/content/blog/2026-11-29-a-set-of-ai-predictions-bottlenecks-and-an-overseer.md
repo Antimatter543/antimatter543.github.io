@@ -87,6 +87,8 @@ Now of course, this AGI situation could just not happen and we could hit some ha
 
 But realise, even in this case, *unless you believe it to be a physical impossibility in this universe that there exists some system, some architecture, in which we can gain extreme speed  x intelligence x capability[^1]*, this will happen at some point. Unless we do some MAD[^7] exclusion principle for nobody to build such a thing. Unfortunately. We are human, so this will happen *eventually*. MAD only works when all parties are certain that if they made the move, they will lose as well. If one sees a chance at victory, or worse, *multiple parties* see themselves as coming out victorious, well... They might take the shot. 
 
+![[mad-deterrence.png|Deterrence only holds while every side expects to lose: nuclear weapons vs superintelligence]]
+
 ... Unless there's some overseer AI whose capabilities beat *everything by a massive threshold*, and whose *only job* is to ensure nothing else can come close to it. This comes from a book somewhere? I forgot where.[^8]
 It's certainly not the worst option, but also not the best.
 
