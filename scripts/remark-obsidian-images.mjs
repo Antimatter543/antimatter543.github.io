@@ -1,5 +1,12 @@
 import { basename, extname } from 'node:path';
 
+/** Note links like [[Note]] or [[Note#Part|shown text]] have no page on the site: show their text only. */
+const noteLink = /(?<!!)\[\[([^\]|\r\n]+?)(?:\|([^\]\r\n]*))?\]\]/g;
+const unlink = (node) =>
+  node.type === 'text'
+    ? { ...node, value: node.value.replace(noteLink, (_, name, alias) => alias || name.split('#')[0].trim()) }
+    : node;
+
 /** Render Obsidian image embeds without rewriting the source Markdown. */
 export default function remarkObsidianImages() {
   return (tree, file) => {
@@ -25,9 +32,9 @@ export default function remarkObsidianImages() {
           });
           end = match.index + match[0].length;
         }
-        if (end === 0) return [child];
+        if (end === 0) return [unlink(child)];
         if (end < child.value.length) nodes.push({ type: 'text', value: child.value.slice(end) });
-        return nodes;
+        return nodes.map(unlink);
       });
     }
     walk(tree);

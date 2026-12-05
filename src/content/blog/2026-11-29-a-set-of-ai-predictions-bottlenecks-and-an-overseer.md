@@ -4,6 +4,7 @@ description: Predictions for AI in 2027–2030, the bottlenecks to scientific pr
   and who controls what comes next.
 pubDate: '2026-11-29'
 updatedDate: '2026-12-03'
+previewImage: /blog/obsidian/2026-11-29-a-set-of-ai-predictions-bottlenecks-and-an-overseer/predictions-timeline.png
 tags:
 - '#verification'
 - '#simulators'
@@ -12,7 +13,6 @@ tags:
 - predictions
 draft: false
 hideFromLatest: false
-previewImage: /blog/obsidian/2026-11-29-a-set-of-ai-predictions-bottlenecks-and-an-overseer/mad-deterrence.png
 ---
 ## Contents
 
@@ -27,20 +27,20 @@ Do you get it? You do, right?
 It _cannot get any worse than having the capability of solving the Riemann hypothesis_. Please understand this.
 
 ## Preface
- *A year ago, the best model was Opus 4.5. It could not video edit for shit. Now? One of the most known open maths problems in the world has fallen.*
+I thought we still had around ~a decade left before things would really kick off. However. Having witnessed enough change within the last 10 days (Riemann proof); 4 years (GPT release); 6 years (DALL-E avocado chair)[^10] staying still is no longer possible. The world is marching towards some of the the steady-state endgames I wrote about in 2018 ([[Endgames of Humanity]]) much faster than I anticipated, so, here are some fun ideas!
 
-Having witnessed enough change within the last 10 days (Riemann proof); 4 years (GPT release); 6 years (DALL-E avocado chair)[^10] it has spurred me to pick up the pen once more. I, being one for the scientific method, am going to make a set of falsifiable predictions -- or at least, something that will be very obviously true or false. Not mathematically obvious, but obvious (within reason) to most people who keep an eye on these things.
+Being a proponent of the scientific method, I'll make some falsifiable predictions -- or at least, something that will be very obviously true or false. Not mathematically obvious, but obvious (within reason) to most people who keep an eye on these things.
 
 As a sidenote, the AI bubble (in the world-changing way)[^4], in my humble opinion. Is complete horseshit. Again, it is ***2026*** and The **Riemann hypothesis** has fallen. The closest way to put this is that I feel as if I am awake during surgery. Painless, sure, but... It's quite uncomfortable. The "AI"  bubble is as much a bubble as the internet bubble was.  [^2]
 
 ## My points:
+![[predictions-timeline.png|Predictions from 2027–2032: a big AI science breakthrough (Mar–Jul 2027), a government trying to control a frontier lab (2028, probably a bit later), something like AGI (2029–2032ish)]]
 
-![[predictions-timeline.png|Fun guesses: a big AI science breakthrough (Mar–Jul 2027), a government trying to control a frontier lab (2028, probably a bit later), something like AGI (2029–2032ish)]]
 
 1. Sometime ~March-June 2027, some frontier lab will achieve significant scientific breakthroughs; likely within medicine / chemistry / drug discovery - I don't say this because it'll be the *first* thing it does that year that's interesting (perhaps more mathematical breakthroughs) but because it'll be the first thing it does *that garners significant attention from the outside world*. Not solve cancer type thing, but something... Non trivial, with drug discovery.
 
 2. In 2028, I venture to say some government will try to ungracefully assume some semblance of control/power of frontier labs moreso than they have. Hopefully it is a silly act. There are a lot of potential ways this could go, and hopefully the boring outcome of governments and frontier labs both agreeing to slow down and not enable authoritarian regimes will occur
-	1. (note the fable stop release in ~August (which may have come from other labs pressuring the president to do so, but still)). 
+	1. (Note: Fable was already federally stopped in ~August 2025 (which may have come from other labs pressuring the president to do so, but still)). 
 	2. However. "Alignment"  <=> poisoning models <=> you can bake models to intentionally *not* participate towards certain regimes or power structures. 
 
 3. By 2030, something akin to 'AGI' will be achieved - I simply mean something powerful[^3] enough to, if it wanted to, and was given the directive to. Well. Either lead the world to nirvana or plunge the world to chaos.  Something like that? Admittedly this is more 2030-2035. But. We solved the riemann hypothesis. Wtf. Exponentials are quite hard to read but we are most certainly in one. Perhaps it will taper off, who knows!? Hopefully it slows down for a bit. But. What's a blog post without a little controversy? And even if this did occur, humanity will not *immediately change* because of this -- it takes time for these things to affect the physical world in real and tangible ways. I believe this is known as *diffusion* time colloquially.

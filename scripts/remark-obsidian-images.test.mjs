@@ -13,13 +13,24 @@ test('renders an image after footnote credit while retaining adjacent text', () 
   ]);
 });
 
-test('leaves code examples and regular note links untouched', () => {
+test('leaves code examples untouched', () => {
   const tree = { type: 'root', children: [
-    { type: 'code', value: '![[sample.png]]' },
-    { type: 'inlineCode', value: '![[sample.png]]' },
-    { type: 'text', value: '[[Some note]]' },
+    { type: 'code', value: '![[sample.png]] [[Some note]]' },
+    { type: 'inlineCode', value: '![[sample.png]] [[Some note]]' },
   ] };
   const original = structuredClone(tree);
   remarkObsidianImages()(tree, { path: '/site/post.md' });
   assert.deepEqual(tree, original);
+});
+
+test('shows regular note links as plain text, next to images too', () => {
+  const paragraph = { type: 'paragraph', children: [
+    { type: 'text', value: 'See ([[Endgames of Humanity]]), [[Note#Part|this bit]] and ![[a.png]] [[Other]]' },
+  ] };
+  remarkObsidianImages()({ type: 'root', children: [paragraph] }, { path: '/site/p.md' });
+  assert.deepEqual(paragraph.children, [
+    { type: 'text', value: 'See (Endgames of Humanity), this bit and ' },
+    { type: 'image', url: '/blog/obsidian/p/a.png', alt: '' },
+    { type: 'text', value: ' Other' },
+  ]);
 });
