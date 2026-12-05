@@ -532,10 +532,11 @@ table td {
 .post-content h4, .post-content h5, .post-content h6 {
   letter-spacing: -1px;
   margin-top: calc(var(--spacing-unit) * 1.5);
-  margin-bottom: calc(var(--spacing-unit) * 0.4);
+  margin-bottom: calc(var(--spacing-unit) * 0.6);
 }
 
-/* Text sits close under its heading (Anti, 4 Dec 2026: the gap was too wide). */
+/* Text sits close under its heading (Anti, 4 Dec 2026: the gap was too wide;
+   5 Dec 2026: a touch wider again, 0.4 -> 0.6 of the spacing unit). */
 .post-content :is(h1, h2, h3, h4, h5, h6) + * {
   margin-top: 0;
 }

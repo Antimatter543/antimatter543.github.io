@@ -46,7 +46,7 @@ As a sidenote, the AI bubble (in the world-changing way)[^4], in my humble opini
 3. By 2030, something akin to 'AGI' will be achieved - I simply mean something powerful[^3] enough to, if it wanted to, and was given the directive to. Well. Either lead the world to nirvana or plunge the world to chaos.  Something like that? Admittedly this is more 2030-2035. But. We solved the riemann hypothesis. Wtf. Exponentials are quite hard to read but we are most certainly in one. Perhaps it will taper off, who knows!? Hopefully it slows down for a bit. But. What's a blog post without a little controversy? And even if this did occur, humanity will not *immediately change* because of this -- it takes time for these things to affect the physical world in real and tangible ways. I believe this is known as *diffusion* time colloquially.
 
 
-## Prediction 1) Science & Simulations -March-July 2027 ± 4 months
+### Prediction 1) Science & Simulations - Early 2027 ± 3 months
 
 Obviously, simply the existence of such a thing does not mean there'll be *immediate change* in the world. In the case of drugs for instance, these have to go through clinical trials and that whole process. This claim is simply - one of those labs are going to release something pertaining to maybe medicine, physics, likely drug discovery.
 
@@ -56,13 +56,13 @@ Consider maths -- the entire early 20th century formalised it in such a way that
 
 When things begin involving the real world, we see an obvious slowdown.
 
-My guess is that **the quality of simulators/simulations of reality** (that agents can quickly verify some system against) will be the key bottleneck for the *pace* of scientific breakthroughs. Whether it be physics, or medical.  Just a hunch.
+My guess is that **the quality of simulators/simulations of reality** (that agents can quickly verify some system against) will be the key bottleneck for the *pace* of scientific breakthroughs. Whether it be physics, or medical. 
 
 ^^ I actually argue that, the loop of agents <=> improving simulators <=> collecting data in reality to improve said simulators (this loop) is an incredibly important component into realising more practical/worldly gains with AI. Because you effectively enable their ability to quickly and autonomously act and verify with good simulators.
 
 Piggybacking off this, I also have a suspicion that once we reach a certain intelligence threshold, robotics becomes ~solveable (for a lot of practical applications that are currently difficult) within a year of reaching that threshold point. Whether that be due to an extremely high-fidelity simulator or just a bangin' general ML architecture/training pipeline for robotic systems, who knows?[^5]
 
-## Prediction 2) Some (silly) government(s) will have their first (more obvious) attempt to try and control some frontier labs 2028 ± 1 year
+### Prediction 2) Some (silly) government(s) will have their first (more obvious) attempt to try and control some frontier labs 2028 ± 1 year
 
 This feels like some basic game theory: when someone gains such an intelligence advantage, it also provides military might in terms of information. You want to control this, so you have more power over anyone else that could interrupt your dynasty, right? Simple stuff.
 
@@ -83,10 +83,10 @@ Thus, alignment work helps prevent this endgame because say some evil government
 
 The fact that there are other close players in this race is quite good for us. Not to forget, open source exists too! Viva la humans! Of course, labs themselves are not immune to such thoughts -- everyone keeping eyes on everyone and making sure there's no run-offs is a good way to handle things.
 
-## Prediction 3) AGI ~2030,  ± 2.5 years (I will guess 2030-2032ish).
+### Prediction 3) AGI ~2030,  ± 2.5 years (I will guess 2030-2032ish).
 This could come earlier, or later. Ideally reaching  this point is slow and controlled and all parties are pretty happy with the outcome.
 
-### Ends & The Overseer
+#### Ends & The Overseer
 Now of course, this AGI situation could just not happen and we could hit some hard scaling limitations, where models simply cannot get more intelligent/efficient easily and in that case, hurrah, the exponential slows, and perhaps we will all have a chance to recover before the new architectures rise and we go for round 2. Perhaps regulation comes in time and we have a slower ascent.
 
 But realise, even in this case, *unless you believe it to be a physical impossibility in this universe that there exists some system, some architecture, in which we can gain extreme speed  x intelligence x capability[^1]*, this will happen at some point. Unless we do some MAD[^7] exclusion principle for nobody to build such a thing. Unfortunately. We are human, so this will happen *eventually*. MAD only works when all parties are certain that if they made the move, they will lose as well. If one sees a chance at victory, or worse, *multiple parties* see themselves as coming out victorious, well... They might take the shot. 
