@@ -5,11 +5,11 @@ import Layout from '../layouts/Layout.astro';
 import PageHeading from '../components/PageHeading.astro';
 import StructuredData from '../components/StructuredData.astro';
 import {
-  getPublishedPosts, postUrl, imageUrl, formatDate, readTime, isGold, isOlderPost,
+  getHomePosts, postUrl, imageUrl, formatDate, readTime, isGold, isOlderPost,
   SITE_TITLE, SITE_DESCRIPTION, AUTHOR, PORTFOLIO_URL,
 } from '../lib/site';
 
-const posts = (await getPublishedPosts()).filter((p) => !p.data.hideFromLatest);
+const posts = (await getHomePosts()).filter((p) => !p.data.hideFromLatest);
 const recentPosts = posts.filter((p) => !isOlderPost(p));
 const olderPosts = posts.filter(isOlderPost);
 const olderYears = olderPosts.map((p) => p.data.pubDate.getFullYear());
@@ -55,6 +55,13 @@ const structuredData = {
     <ul class="post-list">
       {recentPosts.map((post) => {
         const rt = readTime(post.body);
+        if (post.data.wip) return (
+          <li class="wip">
+            <span class="post-meta">{formatDate(post.data.pubDate)} — WIP, not out yet</span>
+            <h3><span class:list={['post-link', { 'purple-gradient': isGold(post) }]}>{post.data.title}</span></h3>
+            <p set:html={post.data.description} />
+          </li>
+        );
         return (
           <li>
             <span class="post-meta">
@@ -122,5 +129,8 @@ const structuredData = {
   .older-divider::before, .older-divider::after {
     content: ''; flex: 1; border-top: 1px solid #c9c2b8;
   }
+  .wip .post-link { cursor: default; }
+  .wip .post-link:hover { text-decoration: none; }
+  .wip p { color: #555; }
   .older-note { text-align: center; color: #828282; font-style: italic; font-size: 0.9em; margin-bottom: 2rem; }
 </style>

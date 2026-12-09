@@ -4,7 +4,7 @@ description: "This was a little short story I made for my Year 11 'short story' 
 pubDate: "2020-09-16"
 updatedDate: "2021-06-10"
 tags: ["non-professional", "creative writing", "short story"]
-draft: false
+draft: true
 heroImage: "blog/heroImages/hall.png"
 ---
 <h1 style="text-align:center;"> Shadow of Oneself </h1>

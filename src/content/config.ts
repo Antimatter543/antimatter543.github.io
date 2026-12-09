@@ -21,6 +21,9 @@ const blogCollection = defineCollection({
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
     hideFromLatest: z.boolean().default(false),
+    // A teaser for a post that isn't written yet: listed on the home page (unlinked, meta says WIP),
+    // but no page, no feed entry, no archive entry. Drop the flag once the post is written.
+    wip: z.boolean().default(false),
   }),
 });
 

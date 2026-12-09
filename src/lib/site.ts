@@ -27,11 +27,24 @@ export const SOCIAL_LINKS = [
 
 export type Post = CollectionEntry<'blog'>;
 
-/** Published posts, or drafts during an explicitly enabled local dev preview. */
+const byNewest = (a: Post, b: Post) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+
+/** Published posts, or drafts during an explicitly enabled local dev preview. WIP teasers are excluded. */
 export async function getPublishedPosts(): Promise<Post[]> {
   const previewDrafts = import.meta.env.DEV && process.env.BLOG_PREVIEW_DRAFTS === '1';
-  const posts = await getCollection('blog', ({ data }) => !data.draft || previewDrafts);
-  return posts.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+  const posts = await getCollection('blog', ({ data }) => !data.wip && (!data.draft || previewDrafts));
+  return posts.sort(byNewest);
+}
+
+/** WIP teasers (`wip: true`, not drafts): listed on the home page only, with no link. */
+export async function getWipPosts(): Promise<Post[]> {
+  const posts = await getCollection('blog', ({ data }) => data.wip && !data.draft);
+  return posts.sort(byNewest);
+}
+
+/** Home page list: published posts plus WIP teasers, newest first. */
+export async function getHomePosts(): Promise<Post[]> {
+  return [...(await getPublishedPosts()), ...(await getWipPosts())].sort(byNewest);
 }
 
 export const postUrl = (post: Post) => `/blog/${post.slug}`;
@@ -53,8 +66,8 @@ export function formatDate(date: Date): string {
  * The old Jekyll read_times.html: words counted on the post with markup
  * stripped, nothing shown under 250 words, otherwise floor(words / 250).
  */
-export function readTime(body: string): string | null {
-  const text = body
+export function readTime(body: string | undefined): string | null {
+  const text = (body ?? '')
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
