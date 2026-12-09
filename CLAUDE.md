@@ -88,7 +88,7 @@ OG/Twitter image, not rendered), `tags`, `draft`, `hideFromLatest`.
 - `hideFromLatest: true` keeps the page, the archive entry and the feed entry, but
   leaves the post off the home list.
 - `wip: true` (Anti, 2026-12-09) is a teaser for an unwritten post: it is listed on the home page with
-  "WIP, not out yet" in the meta line and an unlinked title, and gets no page, feed, archive or sitemap entry.
+  "WIP" in the meta line and an unlinked title, and gets no page, feed, archive or sitemap entry.
   The body can be empty. Remove the flag (or overwrite with the vault export) when the post is written.
   First use: `2026-12-09-incomprehensive-consciousness-guide.md` (vault `post-name`, so a later export keeps the slug).
 - A `gold` tag gives the title the purple-gold gradient in the home list.

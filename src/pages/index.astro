@@ -57,7 +57,7 @@ const structuredData = {
         const rt = readTime(post.body);
         if (post.data.wip) return (
           <li class="wip">
-            <span class="post-meta">{formatDate(post.data.pubDate)} — WIP, not out yet</span>
+            <span class="post-meta">{formatDate(post.data.pubDate)} — WIP</span>
             <h3><span class:list={['post-link', { 'purple-gradient': isGold(post) }]}>{post.data.title}</span></h3>
             <p set:html={post.data.description} />
           </li>
