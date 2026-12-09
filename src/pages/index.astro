@@ -59,7 +59,7 @@ const structuredData = {
           <li class="wip">
             <span class="post-meta">{formatDate(post.data.pubDate)} — WIP</span>
             <h3><span class:list={['post-link', { 'purple-gradient': isGold(post) }]}>{post.data.title}</span></h3>
-            <p set:html={post.data.description} />
+            {post.data.description && <p set:html={post.data.description} />}
           </li>
         );
         return (
