@@ -4,7 +4,7 @@ Guidance for Claude Code when working in this repository.
 
 ## What this is
 
-Anti's blog, titled "@antiraedus" (was "Anti's Site" until 2026-12-01), at https://antimatter543.github.io. It is blog-only.
+Anti's blog, titled "Antiraedus" (was "@antiraedus" until 2026-12-11, "Anti's Site" until 2026-12-01), at https://antimatter543.github.io. It is blog-only.
 The professional portfolio (projects, apps, about-me, contact) lives at
 **https://fowdar.dev**, built from a separate repo. Don't add portfolio content here.
 
@@ -26,8 +26,8 @@ new aesthetic.** The original is at `~/Projects/antimatter543.github.io-old`
 port of that Sass, with the variables resolved. Its header comment lists the key values:
 
 - System font stack, 18px/1.5 (restored at Anti's request, 2026-12-03). Content wrapper 760px.
-- Dark header bar (`#212228`) with the avatar `public/assets/site/site-pic.PNG`, a
-  green (`#8ed4a6`) "@antiraedus" title and page links. Under 600px it becomes a
+- Dark header bar (`#212228`) with a green (`#8ed4a6`) "Antiraedus" title and page
+  links. No avatar (Anti, 2026-12-11: just the name; `site-pic.PNG` is no longer shown). Under 600px it becomes a
   checkbox hamburger menu.
 - Beige page body `rgb(247,242,236)`, blue links `#2a7ae2`, grey meta text `#828282`.
 - A centered page heading with the circle divider (`PageHeading.astro`).
@@ -48,7 +48,12 @@ port of that Sass, with the variables resolved. Its header comment lists the key
   `PORTFOLIO_URL`), `getPublishedPosts()`, `formatDate()` ("Aug 7, 2021"),
   `readTime()` (the old Jekyll rule: nothing under 250 words, else floor(words/250)
   minutes), `isGold()`.
-- `src/lib/feed.ts`: the RSS feed, served at both `/rss.xml` and `/feed.xml`.
+- `src/lib/feed.ts`: the RSS feed, served at both `/rss.xml` and `/feed.xml`, with
+  `public/rss.xsl` as its stylesheet: opened in a browser, the feed renders as a minima-styled
+  "Subscribe via RSS" page (what RSS is, the feed URL with a Copy button, the post list).
+- `src/components/RssSubscribe.astro` (2026-12-11, Anti asked for an RSS subscribe button): one
+  small "Subscribe via RSS" line (orange RSS icon) linking to `/rss.xml`. Shown under the recent
+  posts on the home page (above "Older posts") and at the end of every post, before the comments.
 - `src/lib/legacy.ts`: old-URL redirects (see below).
 
 ### Pages

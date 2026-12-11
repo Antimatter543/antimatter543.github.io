@@ -42,6 +42,7 @@ const structuredData = {
   mainEntityOfPage: { '@type': 'WebPage', '@id': canonicalURL },
   keywords: entry.data.tags.join(', '),
 };
+import RssSubscribe from '../../components/RssSubscribe.astro';
 ---
 
 <Layout
@@ -69,6 +70,8 @@ const structuredData = {
     <div class="post-content e-content">
       <Content />
     </div>
+
+    <RssSubscribe lead="Want the next one?" />
 
     <hr />
     <Comments />

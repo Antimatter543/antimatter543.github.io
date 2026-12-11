@@ -1,6 +1,6 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-export const SITE_TITLE = '@antiraedus';
+export const SITE_TITLE = 'Antiraedus';
 export const SITE_SUBTITLE = "Anti's Site of Wonderousness";
 export const SITE_DESCRIPTION =
   "Anti's blog: projects I've done, thoughts I've had and data I've collected.";

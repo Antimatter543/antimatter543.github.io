@@ -14,6 +14,8 @@ export async function buildFeed(context: APIContext) {
     title: SITE_TITLE,
     description: "Anti's blog: projects I've done, thoughts I've had and data I've collected.",
     site: context.site!,
+    // Browsers render the feed through this as a readable page with subscribe help.
+    stylesheet: '/rss.xsl',
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.pubDate,
