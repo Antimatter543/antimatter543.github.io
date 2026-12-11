@@ -27,7 +27,8 @@ port of that Sass, with the variables resolved. Its header comment lists the key
 
 - System font stack, 18px/1.5 (restored at Anti's request, 2026-12-03). Content wrapper 760px.
 - Dark header bar (`#212228`) with a green (`#8ed4a6`) "Antiraedus" title and page
-  links. No avatar (Anti, 2026-12-11: just the name; `site-pic.PNG` is no longer shown). Under 600px it becomes a
+  links. No avatar (Anti, 2026-12-11: just the name; `site-pic.PNG` is no longer shown), only
+  the orange RSS icon beside the title. Under 600px it becomes a
   checkbox hamburger menu.
 - Beige page body `rgb(247,242,236)`, blue links `#2a7ae2`, grey meta text `#828282`.
 - A centered page heading with the circle divider (`PageHeading.astro`).
@@ -51,9 +52,10 @@ port of that Sass, with the variables resolved. Its header comment lists the key
 - `src/lib/feed.ts`: the RSS feed, served at both `/rss.xml` and `/feed.xml`, with
   `public/rss.xsl` as its stylesheet: opened in a browser, the feed renders as a minima-styled
   "Subscribe via RSS" page (what RSS is, the feed URL with a Copy button, the post list).
-- `src/components/RssSubscribe.astro` (2026-12-11, Anti asked for an RSS subscribe button): one
-  small "Subscribe via RSS" line (orange RSS icon) linking to `/rss.xml`. Shown under the recent
-  posts on the home page (above "Older posts") and at the end of every post, before the comments.
+- RSS links (2026-12-11, Anti asked): the orange RSS icon sits right next to the "Antiraedus"
+  title in the header (`.site-rss` in `minima.css`), and `src/components/RssSubscribe.astro` adds
+  a "Want the next one? Subscribe via RSS" line at the end of every post, before the comments.
+  Anti rejected a "New posts in your feed reader" line on the home page: don't put one back.
 - `src/lib/legacy.ts`: old-URL redirects (see below).
 
 ### Pages
@@ -62,7 +64,7 @@ port of that Sass, with the variables resolved. Its header comment lists the key
   intro, 2026-12-03), the xkcd 137
   strip, then the post list (the fowdar.dev pointer moved to /about/, 2026-12-04)
   (date and read time, title, excerpt = `description`). Posts dated before
-  `OLDER_POSTS_BEFORE` (2023-03-01, in `site.ts`: Feb 2023 and older) are listed under an "Older posts"
+  `OLDER_POSTS_BEFORE` (2023-03-01, in `site.ts`: Feb 2023 and older) are listed under an "Older posts (years)"
   divider (Anti, 2026-12-04: new posts are the full-send, opinionated ones).
 - `/archive/`: all posts grouped by month, as the old archive.html did.
 - `/about/` (`about.md`): short About, from the old about.md.

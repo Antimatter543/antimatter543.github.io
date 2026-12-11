@@ -4,7 +4,6 @@
 import Layout from '../layouts/Layout.astro';
 import PageHeading from '../components/PageHeading.astro';
 import StructuredData from '../components/StructuredData.astro';
-import RssSubscribe from '../components/RssSubscribe.astro';
 import {
   getHomePosts, postUrl, imageUrl, formatDate, readTime, isGold, isOlderPost,
   SITE_TITLE, SITE_DESCRIPTION, AUTHOR, PORTFOLIO_URL,
@@ -84,13 +83,10 @@ const structuredData = {
       })}
     </ul>
 
-    <RssSubscribe lead="New posts in your feed reader:" />
-
     {olderPosts.length > 0 && (
       <div class="older-divider" role="separator">
         <span>Older posts ({olderRange})</span>
       </div>
-      <p class="older-note">Written by a younger me. Kept as they were.</p>
     )}
 
     <ul class="post-list">
@@ -126,7 +122,7 @@ const structuredData = {
   .xkcd figcaption { margin-top: 0.4rem; font-size: 0.85em; color: #828282; }
   .older-divider {
     display: flex; align-items: center; gap: 0.8rem;
-    margin: 2.5rem 0 0.3rem; color: #828282; font-size: 0.9em;
+    margin: 2.5rem 0 1.5rem; color: #828282; font-size: 0.9em;
     text-transform: uppercase; letter-spacing: 0.08em;
   }
   .older-divider::before, .older-divider::after {
@@ -135,5 +131,4 @@ const structuredData = {
   .wip .post-link { cursor: default; }
   .wip .post-link:hover { text-decoration: none; }
   .wip p { color: #555; }
-  .older-note { text-align: center; color: #828282; font-style: italic; font-size: 0.9em; margin-bottom: 2rem; }
 </style>

@@ -765,3 +765,20 @@ a.tooltip:hover span {
   display: table;
   clear: both;
 }
+
+/* RSS icon right next to the site title (2026-12-11, Anti asked). */
+.site-rss {
+  float: left;
+  display: flex;
+  align-items: center;
+  height: 60.75px;
+  margin-left: 12px;
+  opacity: 0.85;
+}
+.site-rss svg { fill: #f26522; display: block; }
+.site-rss:hover { opacity: 1; }
+@media screen and (max-width: 600px) {
+  /* The title's room for the hamburger moves to the icon, so the icon stays beside the name. */
+  .site-title { padding-right: 0; }
+  .site-rss { padding-right: 45px; }
+}
