@@ -1,6 +1,6 @@
 ---
 title: "Frame of War"
-description: "First game I've made, using gamemaker (lol). It's pretty hard. You should try it ;) "
+description: "First game I've made, using gamemaker (lol). Try it! "
 pubDate: "2019-07-16"
 updatedDate: "2021-05-12"
 tags: ["gamedev", "old", "school"]
@@ -47,7 +47,7 @@ If you want to try it yourself, download the exe. There's a version where you us
 
 <!-- <a href="/blog/frameofwar/Frame Of War.exe"> Click here for the arrow key version. </a> -->
 
-<span style="color:blue"> Future Anti here; they're somewhere online! If you actually want to try the game just leave a comment and I'll find them again for you :). I just can't be fucked breaking my momentum right now to do this. </span>.
+<span style="color:blue"> Future Anti here; they're somewhere online! If you actually want to try the game just leave a comment and I'll find them again for you :).  </span>.
 
 
 Yes, that sounds like a virus. No, it's probably not a virus. Yes, if your antivirus goes haywire just listen to it. Maybe there's a way I can host it on the website?
