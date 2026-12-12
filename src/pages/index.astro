@@ -10,6 +10,8 @@ import {
 } from '../lib/site';
 
 const posts = (await getHomePosts()).filter((p) => !p.data.hideFromLatest);
+// The small centred link under the xkcd strip (the post itself is hideFromLatest).
+const philosophy = (await getHomePosts()).find((p) => p.slug === '2026-12-12-a-quick-philosophy-on-my-blog');
 const recentPosts = posts.filter((p) => !isOlderPost(p));
 const olderPosts = posts.filter(isOlderPost);
 const olderYears = olderPosts.map((p) => p.data.pubDate.getFullYear());
@@ -50,6 +52,9 @@ const structuredData = {
       <img src="/images/dreams.png" alt="xkcd 137, 'Dreams'" width="550" height="757" />
       <figcaption>xkcd 137</figcaption>
     </figure>
+    {philosophy && (
+      <p class="philosophy-link"><a href={postUrl(philosophy)}>{philosophy.data.title}</a></p>
+    )}
 
 
     <ul class="post-list">
@@ -117,7 +122,8 @@ const structuredData = {
 
 <style>
   .intro { text-align: center; }
-  .xkcd { margin: 1.5rem auto 2rem; text-align: center; }
+  .xkcd { margin: 1.5rem auto 0.3rem; text-align: center; }
+  .philosophy-link { margin: 0 0 2rem; text-align: center; font-size: 0.8em; }
   .xkcd img { display: block; margin: 0 auto; width: 100%; max-width: 420px; height: auto; }
   .xkcd figcaption { margin-top: 0.4rem; font-size: 0.85em; color: #828282; }
   .older-divider {

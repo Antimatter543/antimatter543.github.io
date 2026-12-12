@@ -557,6 +557,18 @@ table td {
   padding-left: 20px;
 }
 
+/* Left-aligned body text with hyphenation and tidier line breaks (Anti's pick, 12 Dec 2026, over justified). */
+.post-content p,
+.post-content li {
+  hyphens: auto;
+  text-wrap: pretty;
+}
+
+/* Breathing room between list items in posts (tight lists read as a wall of text). */
+.post-content li + li {
+  margin-top: 0.7em;
+}
+
 .post-content li > ul,
 .post-content li > ol {
   margin: 0;
