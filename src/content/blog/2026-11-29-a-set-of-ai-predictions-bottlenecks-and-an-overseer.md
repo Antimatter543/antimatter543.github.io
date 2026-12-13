@@ -1,7 +1,6 @@
 ---
 title: A Set Of AI Predictions, Bottlenecks and An Overseer
-description: Predictions for AI in 2027–2030, the bottlenecks to scientific progress,
-  and who controls what comes next.
+description: Predictions for AI in 2027–2030, the bottlenecks to scientific progress, control, and AGI. Kinda?
 pubDate: '2026-11-29'
 updatedDate: '2026-12-03'
 previewImage: /blog/obsidian/2026-11-29-a-set-of-ai-predictions-bottlenecks-and-an-overseer/predictions-timeline.png
