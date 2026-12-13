@@ -1,5 +1,5 @@
 ---
-title: "A quick philosophy on my blog"
+title: "A quick philosophy on my blog style"
 pubDate: "2026-12-12"
 tags: ["meta"]
 description: "A few dot points on how I go about this blog."
