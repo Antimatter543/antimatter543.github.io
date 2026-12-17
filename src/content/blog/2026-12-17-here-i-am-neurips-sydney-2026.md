@@ -10,17 +10,22 @@ hideFromLatest: false
 
 # Here I am : Neurips Sydney 2026
 
-
+![[Here I Am — NeurIPS Sydney 2026-5.png]]
 Here I am.
 
 ## NeurIPS
 18000 people from all over the world came down to Sydney a few days ago for NeurIPS 2026. How could I not go!???
 
 But I had no reason to.
+
 I'm a software engineer, why would I be at NeurIPS?
+
 It's not like I've been interested in this field since AlphaGo and the like.
+
 It's not like I think we're entering a pivotal moment in humanity.
+
 It's not like I know the foundations of LLMs, and have taught university courses about AI/RL, and have kept up a latent interest in it even after graduation.
+
 It's not like my original goal since Grade 12 has been to *solve intelligence*.
 
 
@@ -34,7 +39,7 @@ The next few hours involved lots of internal thinking, consideration of pros and
 
 
 In the throes of this indecision, I looked up and saw, on my laptop, my background picture: 
-![[SnowboardingImg.png]]
+![[SnowboardingImg.png|350]]
 
 At that moment I knew I was going.
 
@@ -90,11 +95,11 @@ Once I returned home, I realised I was too hungry to sleep so I went out in sear
   
 Saw someone wearing the NeurIPS lanyard and asked if he's looking for food too. He decides to join me because he's in a similar situation.
 
-  - We talk a bit and it's great fun actually!!! Shervin's a senior researcher at Netflix, working on showing the clips and segments you see when you hover over Netflix shows! I was surprised and asked if it's significant enough and you see differences in metrics between a naive solution and actually working hard on this and it's a complete yes! That surprised me, like wow! On further thought it makes complete sense right? Doing this part well can drive tons of engagement.
+ We talk a bit and it's great fun actually!!! Shervin's a senior researcher at Netflix, working on showing the clips and segments you see when you hover over Netflix shows! I was surprised and asked if it's significant enough and you see differences in metrics between a naive solution and actually working hard on this and it's a complete yes! That surprised me, like wow! On further thought it makes complete sense right? Doing this part well can drive tons of engagement.
 ![[Here I Am — NeurIPS Sydney 2026-3.png]]
 Hope the Perth trip is great!
 
-The 12am Maccas run was a great success. Slept so well that night.
+The 12am Maccas run was a great success. Slept so well that night, and made a friend!
 
 #### Wednesday
 
