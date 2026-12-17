@@ -25,8 +25,10 @@ export default function remarkObsidianImages() {
           if (match.index > end) nodes.push({ type: 'text', value: child.value.slice(end, match.index) });
           const name = basename(match[1].replaceAll('\\', '/'));
           const alias = match[2] || '';
+          const width = /^[1-9]\d*$/.test(alias) ? alias : null;
           nodes.push({
             type: 'image',
+            ...(width && { data: { hProperties: { style: `width: min(100%, ${width}px)` } } }),
             url: `/blog/obsidian/${encodeURIComponent(slug)}/${encodeURIComponent(name)}`,
             alt: /^\d+(x\d+)?$/.test(alias) ? '' : alias,
           });

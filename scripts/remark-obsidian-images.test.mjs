@@ -34,3 +34,15 @@ test('shows regular note links as plain text, next to images too', () => {
     { type: 'text', value: ' Other' },
   ]);
 });
+
+test('respects Obsidian pixel widths within the text column and keeps captions as alt text', () => {
+  const tree = { type: 'root', children: [
+    { type: 'text', value: '![[snow.png|350]]![[party.png|Party on a ship]]' },
+  ] };
+  remarkObsidianImages()(tree, { path: '/site/post.md' });
+  const [photo, captioned] = tree.children;
+  assert.equal(photo.data.hProperties.style, 'width: min(100%, 350px)');
+  assert.equal(photo.alt, '');
+  assert.equal(captioned.alt, 'Party on a ship');
+  assert.equal(captioned.data, undefined);
+});
