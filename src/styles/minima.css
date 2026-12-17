@@ -669,17 +669,69 @@ p:has(> img:only-child) {
   font-family: sans-serif;
 }
 
-/* Table of contents: the old kramdown #markdown-toc box. remark-toc fills
-   the list after a "Contents" / "Table of Contents" heading. */
-.post-content :is(h2, h3)[id*="contents"] + ul {
-  border: 1px solid #3b3838;
-  padding: 1.5em;
-  list-style: decimal;
-  display: inline-block;
+/* Keep the reading column centred. The left gutter fits 180px at 1200px. */
+.post-content:has(.post-toc) {
+  position: relative;
 }
-
-.post-content :is(h2, h3)[id*="contents"] + ul ul {
-  margin: 0.2em 0;
+.post-content:has(.post-toc) > :is(h1, h2, h3, h4, h5, h6) {
+  scroll-margin-top: 24px;
+}
+.post-toc {
+  color: var(--text-color);
+  font-size: 16px;
+  line-height: 1.4;
+  margin: 1rem 0;
+  border-block: 1px solid #d5cec6;
+}
+.post-toc summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: 0.55rem 0;
+}
+.toc-links {
+  overflow: auto;
+  max-height: 55vh;
+  padding-bottom: 0.5rem;
+  scrollbar-width: thin;
+}
+.toc-links a {
+  display: block;
+  padding: 0.35em 0.5em 0.35em calc(0.75em + min(var(--level), 3) * 0.85em);
+  border-left: 2px solid #d5cec6;
+  color: #58534e;
+  overflow-wrap: anywhere;
+}
+.toc-links a[aria-current] {
+  color: #175fae;
+  border-color: var(--link-base-color);
+  background: #2a7ae20a;
+}
+.toc-links a:hover, .toc-links a:focus-visible {
+  color: var(--link-hover-color);
+  text-decoration: underline;
+}
+.post-toc .katex-display {
+  display: inline;
+  margin: 0;
+}
+@media (min-width: 1200px) {
+  .post-toc {
+    position: absolute;
+    inset: 0 calc(100% + 28px) 0 auto;
+    width: min(260px, 50vw - 430px);
+    margin: 0;
+    border: none;
+  }
+  .post-toc details {
+    position: sticky;
+    top: 24px;
+  }
+  .post-toc summary {
+    font-size: 18px;
+  }
+  .toc-links {
+    max-height: calc(100vh - 110px);
+  }
 }
 
 /* Tooltips used in a few posts */

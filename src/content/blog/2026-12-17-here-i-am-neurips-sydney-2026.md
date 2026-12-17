@@ -11,6 +11,8 @@ hideFromLatest: false
 ![[Here I Am — NeurIPS Sydney 2026-5.png]]
 Here I am.
 
+## Contents
+
 ## NeurIPS
 18000 people from all over the world came down to Sydney a few days ago for NeurIPS 2026. How could I not go!???
 
@@ -94,7 +96,7 @@ Hope the Perth trip is great!
 
 The 12am Maccas run was a great success. Slept so well that night, and made a friend!
 
-#### Wednesday
+### Wednesday
 
 I finally caught up with Paras (the person who invited me to the Baseten event, and again, the whole reason I decided to send it). Turns out he's cracked af! We talked over coffee about various things and I learnt quite a lot, got some advice from him that I think I'll follow through with! It was a really helpful conversation to have.
 ![[parasneurips.png|461]]
@@ -113,7 +115,7 @@ He mentioned that's a really good point because they initially *did go for perfe
 
 I also ended up meeting someone here that I met the following day, who allegedly snuck into a yacht party. Incredible. Allegedly, of course.
 
-## Thursday.
+### Thursday.
 Nous X MECKA X Robotic Ventures event.
 
 Party on warship.
@@ -139,7 +141,7 @@ There was Calvin, a Nous SWE, who used to be a front-end engineer / did design o
 And again. There was so much more. That I just cannot put down here. More conversations about world models, robotics, ... A random shared lunch, talking about random stuff (for once) and life in South Africa and Tasmania[^11]. A guy I met on the harbour who's fun asf! And does photography and music on the side too! Apparently I took selfies with ~50 people... I swear I'm introverted.
 
 
-#### A Philosophical Aside
+## A Philosophical Aside
 An interesting point of life is that it is not symmetrical. By this, I simply mean: there are certain small moments in life, certain small decisions, conversations, actions, certain clips or movies or purely happenstance encounters that can **completely alter the course of your life**.
 
 Of course, this is not _really_ a fair judgement. "Impulsive decisions" usually come after a long, _long_ period of subtle undercurrents in the way you live, in your feelings, in the environment and how the world around you is acting.

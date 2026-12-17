@@ -69,6 +69,49 @@ import RssSubscribe from '../../components/RssSubscribe.astro';
       <Content />
     </div>
 
+    <script>
+      const toc = document.querySelector<HTMLElement>('.post-toc');
+      if (toc) {
+        const details = toc.querySelector('details')!;
+        const list = toc.querySelector<HTMLElement>('.toc-links')!;
+        const wide = matchMedia('(min-width: 1200px)');
+        const sections = Array.from(list.querySelectorAll('a'), link => ({
+          link,
+          heading: document.getElementById(decodeURIComponent(link.hash.slice(1)))!,
+        }));
+        let active: HTMLAnchorElement | undefined;
+        function update() {
+          let current: HTMLAnchorElement | undefined;
+          for (const { heading, link } of sections) {
+            if (heading.getBoundingClientRect().top > 40) break;
+            current = link;
+          }
+          if (active === current) return;
+          active?.removeAttribute('aria-current');
+          active = current;
+          if (!active) {
+            list.scrollTop = 0;
+            return;
+          }
+          active.setAttribute('aria-current', 'location');
+          const item = active.getBoundingClientRect();
+          const box = list.getBoundingClientRect();
+          if (item.top < box.top || item.bottom > box.bottom) {
+            list.scrollTop += item.top - box.top - list.clientHeight / 3;
+          }
+        }
+        function layout() {
+          details.open = wide.matches;
+          update();
+        }
+        layout();
+        wide.addEventListener('change', layout);
+        window.addEventListener('scroll', update, { passive: true });
+        window.addEventListener('load', update);
+        window.addEventListener('resize', update);
+      }
+    </script>
+
     <RssSubscribe lead="Want the next one?" />
 
     <hr />

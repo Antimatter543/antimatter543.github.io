@@ -1,7 +1,8 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import remarkMath from 'remark-math';
-import remarkTocInsert from './scripts/remark-toc-insert.mjs';
+import { rehypeHeadingIds } from '@astrojs/markdown-remark';
+import rehypeContents from './scripts/rehype-contents.mjs';
 import remarkObsidianImages from './scripts/remark-obsidian-images.mjs';
 import rehypeKatex from 'rehype-katex';
 import sitemap from '@astrojs/sitemap';
@@ -21,8 +22,8 @@ const isRedirectPage = (page) => {
 export default defineConfig({
   base: '/',
   markdown: {
-    remarkPlugins: [remarkMath, remarkObsidianImages, [remarkTocInsert, { heading: 'Contents' }]],
-    rehypePlugins: [rehypeKatex],
+    remarkPlugins: [remarkMath, remarkObsidianImages],
+    rehypePlugins: [rehypeKatex, rehypeHeadingIds, rehypeContents],
     shikiConfig: {
       // The old Jekyll site's code blocks were monokai on a dark slate.
       theme: 'monokai',

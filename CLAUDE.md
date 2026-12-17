@@ -102,13 +102,8 @@ OG/Twitter image, not rendered), `tags`, `draft`, `hideFromLatest`.
 - Math: `remark-math` with `rehype-katex`. Multi-line display math needs `$$` alone on
   its own line, both opening and closing. If you write `$$\begin{aligned}` ...
   `\end{aligned}$$`, the block never closes and swallows the rest of the post.
-- A heading named "Contents" gets an auto-generated TOC (`scripts/remark-toc-insert.mjs`, built on
-  `mdast-util-toc`), styled as the old boxed TOC. It is *inserted* under the heading, so text after "Contents"
-  (e.g. an intro) is kept; plain `remark-toc` deleted it. After changing a remark plugin, clear `.astro/`
-  before a local build: the content cache keeps the old render.
-- `previewImage` (frontmatter, opt-in) shows a picture under the post's excerpt on the home page and is the
-  OG/Twitter card image when there is no `heroImage`. `heroImage` alone is card-only (old posts use it). The vault
-  export script passes both through.
+- Add `## Contents` or `## Table of Contents` in Obsidian before the headings to include. `scripts/rehype-contents.mjs` uses Astro’s rendered heading IDs. A sticky left sidebar tracks the current section on wide screens. Below 1200px the list collapses at the marker. Re-export the post to pick up heading edits.
+- After changing a Markdown plugin, clear `node_modules/.astro` before a local build to refresh the rendered content. Run `node --test scripts/*.test.mjs`.
 - The post header (title, date) sits close to the first content (header margin 0.5 unit, first child margin-top 0).
 - Post images open in a lightbox on click (`<dialog id="lightbox">` + inline script in `blog/[slug].astro`); images inside links are skipped.
 - Post headings sit close to the text below them (heading margin-bottom 0.4 unit, next element margin-top 0).
