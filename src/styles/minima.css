@@ -511,6 +511,11 @@ table td {
 }
 
 .post-title,
+/* The Obsidian title repeats the post header on this page. */
+.post-content > h1#here-i-am--neurips-sydney-2026:first-child {
+  display: none;
+}
+
 .post-content h1 {
   font-size: 2.625rem;
   letter-spacing: -1px;
