@@ -60,7 +60,7 @@ By Friday (when I'm writing this, waiting to board my plane), my schedule looked
 
 ![[Here I Am — NeurIPS Sydney 2026.png]]
 
-Make something from nothing.[^1]
+> Make something from nothing.[^1]
 
 ## NeurIPS!!
 I'll leave this part on the shorter side, and there's absolutely no way I can mention all the people I've talked to or all the conversations I've had. So here's a tidbit! The length & amount I type here is of no indication of how long, or short, I talked to everyone.[^3]
@@ -155,7 +155,7 @@ But it's much easier to pinpoint this one _thing_ that changed the course of you
 
 We have gotten to the point where models are solving the longest freestanding maths problems in human history, _formally._ They are smart enough, that, we can now point them to the gargantuan amount of data we have about the universe -- astronomy and cosmology specifically, that before there simply were not enough _eyes_ on to find all the interesting bits we have been passively observing with our telescopes -- and can now find new planets, new black holes, neutron stars, strange objects and shapes, and who knows what else (with a healthy amount of scepticism, and not confirmation bias slop-prompting).
 
-We are now to the point where individuals with a few hundred dollars can access these public frontier models and point them at the plethora of academic papers that exist in the world, and to root out poorly done papers [https://blacklight.science/posts/papers-report-rng-data/](https://blacklight.science/posts/papers-report-rng-data/). Which is great for real science![^12]
+Individuals with a few hundred dollars can access these public frontier models and point them at the plethora of academic papers that exist in the world, and to root out poorly done papers [https://blacklight.science/posts/papers-report-rng-data/](https://blacklight.science/posts/papers-report-rng-data/). Which is great for real science![^12]
 
 How beautiful is it, that I, who have loved space since the beginning, can now actually go through the data we have about the universe, and pick it out, even if this wasn't the path I had yet gone down in life!?
 ## What I got from this
@@ -193,7 +193,7 @@ Here I am.
 
 ---
 
-[^1]: Also for the events I ended up not going to I unticketed myself, so don't worry!
+[^1]: Also for the events I ended up not going to I unticketed myself (I think)... so don't worry!
 [^2]: Also shoutout to @corey and ary.
 [^3]: Again. I'm literally waiting for my plane as I write this. I'm also not posting all the pictures I took because getting some of these people's contacts to message is hard and I'm POSTING this blog. No infinite abandoned deadlines here.
 [^4]: Of course, then it comes down to a question of how much do you trust these tools -- likely, the answer is to use many different types of measurements, tooling, regulation, and independent parties from varying nations. And you combine all the signals and make some estimation of your beliefs based off this.
