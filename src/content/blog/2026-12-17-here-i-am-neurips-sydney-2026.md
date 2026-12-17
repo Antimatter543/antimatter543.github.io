@@ -14,16 +14,11 @@ Here I am.
 ## NeurIPS
 18000 people from all over the world came down to Sydney a few days ago for NeurIPS 2026. How could I not go!???
 
-But I had no reason to.
-
-I'm a software engineer, why would I be at NeurIPS?
-
-It's not like I've been interested in this field since AlphaGo and the like.
-
-It's not like I think we're entering a pivotal moment in humanity.
-
-It's not like I know the foundations of LLMs, and have taught university courses about AI/RL, and have kept up a latent interest in it even after graduation.
-
+But I had no reason to.\
+I'm a software engineer, why would I be at NeurIPS?\
+It's not like I've been interested in this field since AlphaGo and the like.\
+It's not like I think we're entering a pivotal moment in humanity.\
+It's not like I know the foundations of LLMs, and have taught university courses about AI/RL, and have kept up a latent interest in it even after graduation.\
 It's not like my original goal since Grade 12 has been to *solve intelligence*.
 
 
