@@ -70,7 +70,7 @@ const structuredData = {
         return (
           <li>
             <span class="post-meta">
-              {formatDate(post.data.pubDate)}{rt && ` — ${rt}`}
+              {formatDate(post.data.pubDate)}{rt && `, ${rt}`}
             </span>
             <h3>
               <a class:list={['post-link', { 'purple-gradient': isGold(post) }]} href={postUrl(post)}>
@@ -100,7 +100,7 @@ const structuredData = {
         return (
           <li>
             <span class="post-meta">
-              {formatDate(post.data.pubDate)}{rt && ` — ${rt}`}
+              {formatDate(post.data.pubDate)}{rt && `, ${rt}`}
             </span>
             <h3>
               <a class:list={['post-link', { 'purple-gradient': isGold(post) }]} href={postUrl(post)}>
