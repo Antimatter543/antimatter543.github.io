@@ -1,5 +1,5 @@
 ---
-title: 'Here I am : Neurips Sydney 2026'
+title: 'Here I Am: NeurIPS Sydney 2026'
 description: Some decisions are years in the making, and yet take seconds to execute.
 pubDate: '2026-12-17'
 updatedDate: '2026-12-17'
@@ -7,8 +7,6 @@ tags: []
 draft: false
 hideFromLatest: false
 ---
-
-# Here I am : Neurips Sydney 2026
 
 ![[Here I Am — NeurIPS Sydney 2026-5.png]]
 Here I am.
