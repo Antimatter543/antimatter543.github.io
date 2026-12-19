@@ -2,7 +2,7 @@
 title: 'Here I Am: NeurIPS Sydney 2026'
 description: Some decisions are years in the making, and yet take seconds to execute.
 pubDate: '2026-12-17'
-updatedDate: '2026-12-17'
+updatedDate: '2026-12-19'
 tags: []
 draft: false
 hideFromLatest: false
@@ -72,6 +72,8 @@ I think they made a point that made the whole reasoning of slowdowns immediately
 *However*, if there are **tools** for other parties to independently verify and check that other parties are in fact slowing down, then they can do so! No trust is required because the tools give direct proof that say, these GPUs are being used for inference, this amount of energy means even if *they were* lying, they can only train so much, etc etc....[^4]
 
 I can't say I believe in a full stop of AI -- after all, the potential benefits are ridiculous. But I'm certainly more receptive to the idea of a slowdown of *frontier capabilities* at some point so we can properly handle alignment and ensure none of the bad *endgames of humanity* occur, whilst still being able to reap rewards of what current/next-gen models are able to do.
+![[Here I Am — NeurIPS Sydney 2026-6.png|443]]
+<div class="caption">(@Robi and @Stephen!)</div>
 
 #### Baseten party
 This is the party I got invited to!
